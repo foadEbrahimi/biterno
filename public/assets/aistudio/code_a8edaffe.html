@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تنظیمات حساب — داشبورد بیترنو (Biterno)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        // Approved Biterno Brand Identity Tokens (Single Source of Truth)
+        'brand-bg': '#111416',
+        'brand-surface': '#1B2123',
+        'brand-elevated': '#252D2F',
+        'brand-lime': '#B8E45A',
+        'brand-on-lime': '#111416',
+        'brand-soft-light': '#E7EDE1',
+        'brand-light-bg': '#F7F8F4',
+        'brand-text': '#F2F4EF',
+        'brand-text-muted': '#A0AAA3',
+        'brand-border': '#343D3E',
+        'brand-light-text': '#111416',
+        'brand-light-muted': '#434E48',
+        'brand-success': '#35B879',
+        'brand-danger': '#F06D67',
+        'brand-warning': '#E8B85C',
+
+        // Semantic Alias Tokens (Unified across all existing Biterno screens)
+        'primary-navy': '#111416',
+        'on-primary-navy': '#F2F4EF',
+        'midnight-blue': '#1B2123',
+        'on-midnight-blue': '#F2F4EF',
+        'secondary-navy': '#252D2F',
+        'on-secondary-navy': '#F2F4EF',
+        'teal-accent': '#B8E45A',
+        'bright-teal': '#B8E45A',
+        'on-bright-teal': '#111416',
+        'teal-text': '#B8E45A',
+        'on-teal-text': '#111416',
+        'soft-mint': '#E7EDE1',
+        'on-soft-mint': '#111416',
+        'main-background': '#111416',
+        'card-background': '#1B2123',
+        'surface-subtle': '#252D2F',
+        'primary-text': '#F2F4EF',
+        'secondary-text': '#A0AAA3',
+        'muted-text': '#A0AAA3',
+        'border-subtle': '#343D3E',
+        'border-strong': '#343D3E',
+        'positive': '#35B879',
+        'positive-surface': '#132A21',
+        'on-positive-surface': '#35B879',
+        'negative': '#F06D67',
+        'negative-surface': '#2E1818',
+        'on-negative-surface': '#F06D67',
+        'warning-surface': '#2D2412',
+        'on-warning-surface': '#E8B85C',
+        'light-primary': '#111416',
+        'light-on-primary': '#F2F4EF',
+        'light-surface': '#F7F8F4',
+        'light-on-surface': '#111416',
+        'light-surface-container': '#E7EDE1',
+        'light-on-surface-container': '#111416',
+        'light-outline': '#343D3E',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '48px',
+        'section-lg': '64px',
+        'page-margin-desktop': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Estedad"', 'sans-serif'],
+        'headline': ['"Estedad"', 'sans-serif'],
+        'title': ['"Estedad"', 'sans-serif'],
+        'body': ['"Estedad"', 'sans-serif'],
+        'label': ['"Estedad"', 'sans-serif'],
+        'mono': ['"Inter"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '58px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-main-background text-primary-text font-body antialiased selection:bg-soft-mint selection:text-on-soft-mint">
+  <div class="min-h-[1024px] flex bg-main-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="hidden lg:flex lg:flex-col w-[272px] shrink-0 bg-card-background border-l border-border-subtle min-h-[1024px] justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-[76px] px-gutter-lg flex items-center justify-between border-b border-border-subtle">
+          <a href="../home-desktop/Homepage.html" class="flex items-center gap-gutter-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent rounded">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M5 14C5 9.58172 8.58172 6 13 6H25L20 12.5H13.5C12.1193 12.5 11 13.6193 11 15V18H21.5L16.5 24.5H5V14Z" fill="#B8E45A"></path><path d="M31 22C31 26.4183 27.4183 30 23 30H11L16 23.5H22.5C23.8807 23.5 25 22.3807 25 21V18H14.5L19.5 11.5H31V22Z" fill="#F2F4EF"></path></svg>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary-text leading-none">بیترنو</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted-text tracking-wider mt-0.5">biterno</span>
+            </div>
+          </a>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-surface-subtle text-muted-text border border-border-subtle whitespace-nowrap">پنل کاربری</span>
+        </div>
+        <nav aria-label="منوی اصلی داشبورد" class="p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <a href="../dashboard-desktop/Dashboard.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded-md text-primary-text hover:bg-surface-subtle  focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent"><span class="material-symbols-outlined text-title-md text-muted-text" aria-hidden="true">dashboard</span><span data-design-text-token="body-md" class="font-body text-body-md">داشبورد</span></a>
+            <a href="../dashboard-profile/ProfileOverview.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded-md text-primary-text hover:bg-surface-subtle  focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent"><span class="material-symbols-outlined text-title-md text-muted-text" aria-hidden="true">person</span><span data-design-text-token="body-md" class="font-body text-body-md">پروفایل</span></a>
+            <a href="../dashboard-kyc/IdentityVerification.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded-md text-primary-text hover:bg-surface-subtle  focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent"><span class="material-symbols-outlined text-title-md text-muted-text" aria-hidden="true">verified_user</span><span data-design-text-token="body-md" class="font-body text-body-md">احراز هویت</span></a>
+            <a href="../dashboard-security/SecurityCenter.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded-md text-primary-text hover:bg-surface-subtle  focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent"><span class="material-symbols-outlined text-title-md text-muted-text" aria-hidden="true">shield</span><span data-design-text-token="body-md" class="font-body text-body-md">امنیت</span></a>
+            <a href="AccountSettings.html" aria-current="page" class="flex items-center justify-between px-3 py-2.5 rounded-md bg-primary-navy text-on-primary-navy  focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+              <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-bright-teal" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">tune</span><span data-design-text-token="label-lg" class="font-label text-label-lg">تنظیمات</span></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-bright-teal" aria-hidden="true"></span>
+            </a>
+          </div>
+        </nav>
+      </div>
+      <div class="p-gutter-md border-t border-border-subtle">
+        <div class="bg-main-background border border-border-subtle rounded-lg p-3 flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-title-md text-teal-text mt-0.5 shrink-0" aria-hidden="true">info</span>
+          <p data-design-text-token="body-sm" class="text-body-sm text-muted-text">ترجیحات نمایشی این صفحه قابل‌پیکربندی هستند.</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-[76px] bg-card-background border-b border-border-subtle px-page-margin-mobile lg:px-gutter-xl flex items-center justify-between gap-gutter-md sticky top-0 z-30">
+        <div class="flex flex-col min-w-0">
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary-text leading-tight">تنظیمات حساب</h1>
+          <p data-design-text-token="body-sm" class="text-body-sm text-muted-text hidden sm:block">زبان، ظاهر، قالب تاریخ و نمایش اعداد (دمو)</p>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;settings-saved&#39;).hidden = false;" class="px-5 py-2 rounded-md bg-teal-text text-on-teal-text hover:bg-primary-navy font-label text-label-md whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">ذخیره ترجیحات</button>
+      </header>
+
+      <main class="flex-1 px-page-margin-mobile lg:px-gutter-xl py-gutter-lg max-w-[1000px] w-full mx-auto flex flex-col gap-gutter-lg">
+        <div id="settings-saved" hidden class="bg-positive-surface border border-border-subtle rounded-xl p-gutter-md flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-title-md text-on-positive-surface" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="body-md" class="text-body-md text-on-positive-surface">ترجیحات حساب در پیش‌نمایش نمایشی ذخیره شد.</span>
+        </div>
+
+        <section class="bg-card-background border border-border-subtle rounded-xl p-gutter-lg grid grid-cols-1 md:grid-cols-2 gap-gutter-lg shadow-sm">
+          <div class="flex flex-col gap-1.5">
+            <label for="pref-lang" data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text">زبان رابط کاربری</label>
+            <select id="pref-lang" class="w-full rounded-md border border-border-subtle bg-main-background px-3.5 py-2.5 text-body-md text-primary-text focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+              <option selected>فارسی (RTL)</option>
+              <option>English (قابل‌پیکربندی)</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="pref-theme" data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text">ظاهر (پوسته)</label>
+            <select id="pref-theme" class="w-full rounded-md border border-border-subtle bg-main-background px-3.5 py-2.5 text-body-md text-primary-text focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+              <option selected>حالت روشن (پیش‌فرض سیستم طراحی)</option>
+              <option>حالت تیره (در صورت پشتیبانی)</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="pref-date" data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text">نمایش تاریخ و زمان</label>
+            <select id="pref-date" class="w-full rounded-md border border-border-subtle bg-main-background px-3.5 py-2.5 text-body-md text-primary-text focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+              <option selected>تقویم شمسی — ۲۴ ساعته</option>
+              <option>تقویم میلادی — ۲۴ ساعته</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="pref-num" data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text">قالب نمایش اعداد</label>
+            <select id="pref-num" class="w-full rounded-md border border-border-subtle bg-main-background px-3.5 py-2.5 text-body-md text-primary-text focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+              <option selected>اعداد استاندارد مالی (Tabular)</option>
+              <option>اعداد فارسی</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="bg-card-background border border-border-subtle rounded-xl p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md shadow-sm">
+          <div class="flex flex-col gap-0.5">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-primary-text">اطلاعات حساب نمایشی</h2>
+            <p data-design-text-token="body-sm" class="text-body-sm text-muted-text">شناسه: BT-DEMO-84920 • مدیریت اعلان‌ها و اطلاعات شخصی</p>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <a href="../dashboard-notifications/NotificationPreferences.html" class="px-4 py-2 rounded-md bg-surface-subtle text-primary-text hover:bg-border-subtle font-label text-label-md whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">تنظیمات اعلان‌ها</a>
+            <a href="../dashboard-profile/ProfileOverview.html" class="px-4 py-2 rounded-md bg-primary-navy text-on-primary-navy font-label text-label-md whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">مشاهده پروفایل</a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

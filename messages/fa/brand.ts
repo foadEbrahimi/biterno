@@ -1,0 +1,26 @@
+export const brandFa = {
+  eyebrow: '01 / BRAND IDENTITY PROPOSAL',
+  title: 'مرجع هویت بصری و سیستم لوگوی بیترنو',
+  subtitle: 'مبتنی بر طرح برگزیده Concept 01 (گره جریان درهم‌تنیده)، پالت Dark Premium و تایپوگرافی استاندارد Estedad + Inter.',
+  approvedBadge: 'طرح مصوب Concept 01',
+  variationsTitle: 'نسخه‌های استاندارد لوگوی منتخب',
+  variations: [
+    { id: 'horizontal', title: '۱. قفل افقی اصلی (Primary Horizontal)', desc: 'استفاده اصلی در هدر صفحه فرود و معرفی برند' },
+    { id: 'symbol', title: '۲. نماد مستقل (Standalone Symbol)', desc: 'پروفایل کاربری، واترمارک و نمایه شبکه‌ها' },
+    { id: 'mono-dark', title: '۳. تک‌رنگ تیره (Monochrome Dark)', desc: 'استفاده روی پس‌زمینه روشن #F7F8F4' },
+    { id: 'mono-light', title: '۴. تک‌رنگ روشن (Monochrome Light)', desc: 'استفاده تک‌رنگ روی سطوح تیره' },
+    { id: 'favicon', title: '۵. آیکون برنامه و فاوآیکون', desc: 'خوانایی دقیق در ابعاد کوچک ۱۶px و ۳۲px' },
+  ],
+  paletteTitle: 'پالت رنگی مصوب (Dark Charcoal + Selective Lime)',
+  typographyTitle: 'سلسله‌مراتب تایپوگرافی (Estedad + Inter)',
+  designSystem: {
+    eyebrow: '02 / UNIFIED DESIGN SYSTEM',
+    title: 'سیستم طراحی یکپارچه بیترنو',
+    subtitle: 'نمایش زنده توکن‌های رنگ، تایپوگرافی، دکمه‌ها، ورودی‌ها، نشانگرهای وضعیت، تب‌ها و جداول مالی.',
+    tokensTitle: 'توکن‌های رنگ معنایی',
+    buttonsTitle: 'دکمه‌ها و حالات تعامل',
+    inputsTitle: 'فرم‌ها و فیلدهای مالی',
+    badgesTitle: 'نشان‌ها و وضعیت‌های معنایی',
+    sampleTableTitle: 'نمونه جدول تراز مالی (Tabular Numbers)',
+  },
+} as const;

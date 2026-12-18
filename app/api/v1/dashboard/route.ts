@@ -1,0 +1,71 @@
+import { ok } from '@/server/http/response';
+import { accountService } from '@/server/services/account.service';
+import { marketService } from '@/server/services/market.service';
+import { walletService } from '@/server/services/wallet.service';
+
+export async function GET() {
+  const [
+    user,
+    wallet,
+    transactions,
+    markets,
+    favorites,
+    addresses,
+    notifications,
+    bots,
+    pools,
+    poolParticipations,
+    tickets,
+    deposits,
+    withdrawals,
+    sessions,
+    loginHistory,
+    kyc,
+    notificationPrefs,
+    accountPrefs,
+    referrals,
+  ] = await Promise.all([
+    accountService.getSessionUser(),
+    walletService.getWallet(),
+    walletService.listTransactions(),
+    marketService.listMarkets(),
+    accountService.listFavorites(),
+    walletService.listAddresses(),
+    accountService.listNotifications(),
+    accountService.listBots(),
+    accountService.listPools(),
+    accountService.listPoolParticipations(),
+    accountService.listSupportTickets(),
+    walletService.listDepositHistory(),
+    walletService.listWithdrawalHistory(),
+    accountService.listSessions(),
+    accountService.listLoginHistory(),
+    accountService.getKycDetails(),
+    accountService.getNotificationPreferences(),
+    accountService.getAccountPreferences(),
+    accountService.listReferrals(),
+  ]);
+
+  return ok({
+    user,
+    wallet,
+    transactions,
+    markets,
+    favorites,
+    addresses,
+    notifications,
+    bots,
+    pools,
+    poolParticipations,
+    tickets,
+    deposits,
+    withdrawals,
+    sessions,
+    loginHistory,
+    kyc,
+    notificationPrefs,
+    accountPrefs,
+    referrals,
+    isDemo: true,
+  });
+}

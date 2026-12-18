@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خریدوفروش سریع — بیترنو (موبایل)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        // Approved Biterno Brand Identity Tokens (Single Source of Truth)
+        'brand-bg': '#111416',
+        'brand-surface': '#1B2123',
+        'brand-elevated': '#252D2F',
+        'brand-lime': '#B8E45A',
+        'brand-on-lime': '#111416',
+        'brand-soft-light': '#E7EDE1',
+        'brand-light-bg': '#F7F8F4',
+        'brand-text': '#F2F4EF',
+        'brand-text-muted': '#A0AAA3',
+        'brand-border': '#343D3E',
+        'brand-light-text': '#111416',
+        'brand-light-muted': '#434E48',
+        'brand-success': '#35B879',
+        'brand-danger': '#F06D67',
+        'brand-warning': '#E8B85C',
+
+        // Semantic Alias Tokens (Unified across all existing Biterno screens)
+        'primary-navy': '#111416',
+        'on-primary-navy': '#F2F4EF',
+        'midnight-blue': '#1B2123',
+        'on-midnight-blue': '#F2F4EF',
+        'secondary-navy': '#252D2F',
+        'on-secondary-navy': '#F2F4EF',
+        'teal-accent': '#B8E45A',
+        'bright-teal': '#B8E45A',
+        'on-bright-teal': '#111416',
+        'teal-text': '#B8E45A',
+        'on-teal-text': '#111416',
+        'soft-mint': '#E7EDE1',
+        'on-soft-mint': '#111416',
+        'main-background': '#111416',
+        'card-background': '#1B2123',
+        'surface-subtle': '#252D2F',
+        'primary-text': '#F2F4EF',
+        'secondary-text': '#A0AAA3',
+        'muted-text': '#A0AAA3',
+        'border-subtle': '#343D3E',
+        'border-strong': '#343D3E',
+        'positive': '#35B879',
+        'positive-surface': '#132A21',
+        'on-positive-surface': '#35B879',
+        'negative': '#F06D67',
+        'negative-surface': '#2E1818',
+        'on-negative-surface': '#F06D67',
+        'warning-surface': '#2D2412',
+        'on-warning-surface': '#E8B85C',
+        'light-primary': '#111416',
+        'light-on-primary': '#F2F4EF',
+        'light-surface': '#F7F8F4',
+        'light-on-surface': '#111416',
+        'light-surface-container': '#E7EDE1',
+        'light-on-surface-container': '#111416',
+        'light-outline': '#343D3E',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '48px',
+        'section-lg': '64px',
+        'page-margin-desktop': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Estedad"', 'sans-serif'],
+        'headline': ['"Estedad"', 'sans-serif'],
+        'title': ['"Estedad"', 'sans-serif'],
+        'body': ['"Estedad"', 'sans-serif'],
+        'label': ['"Estedad"', 'sans-serif'],
+        'mono': ['"Inter"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '58px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-main-background text-primary-text font-body antialiased overflow-x-hidden selection:bg-soft-mint selection:text-on-soft-mint">
+  <div class="min-h-[884px] flex flex-col bg-main-background pb-[84px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="h-[60px] bg-card-background border-b border-border-subtle px-page-margin-mobile flex items-center justify-between sticky top-0 z-30">
+      <div class="flex items-center gap-2">
+        <a href="../dashboard-mobile/DashboardMobile.html" class="w-9 h-9 rounded-md bg-surface-subtle text-primary-text flex items-center justify-center" aria-label="بازگشت">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+        <h1 class="font-title text-title-md text-primary-text">تبدیل فوری (دمو)</h1>
+      </div>
+      <span class="font-label text-label-sm px-2.5 py-1 rounded-full bg-surface-subtle text-muted-text font-mono tabular-nums">۰:۲۵ تا انقضا</span>
+    </header>
+
+    <main class="flex-1 px-page-margin-mobile py-gutter-md flex flex-col gap-gutter-md">
+      <!-- Step 1: Exchange Input -->
+      <section id="ex-form" class="flex flex-col gap-3">
+        <!-- Source Asset -->
+        <div class="bg-card-background border border-border-subtle rounded-xl p-gutter-md flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-muted-text">پرداخت می‌کنید</span>
+            <span class="text-body-sm text-muted-text font-mono tabular-nums">موجودی: ۴۲,۸۰۰,۰۰۰</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <select aria-label="دارایی مبدأ" class="rounded-lg border border-border-subtle bg-main-background px-3 py-2 font-label text-label-md text-primary-text">
+              <option>IRR (تومان)</option>
+              <option>USDT (نمونه)</option>
+            </select>
+            <input type="text" dir="ltr" value="10,000,000" aria-label="مبلغ پرداختی" class="flex-1 min-w-0 rounded-lg border border-border-subtle bg-main-background px-3 py-2 font-mono text-title-md tabular-nums text-primary-text text-left">
+          </div>
+        </div>
+
+        <!-- Swap Direction -->
+        <div class="flex justify-center -my-1 z-10">
+          <button type="button" onclick="swapAssets()" class="w-10 h-10 rounded-full bg-primary-navy text-on-primary-navy flex items-center justify-center shadow-sm" aria-label="جابه‌جایی جهت تبدیل">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_vert</span>
+          </button>
+        </div>
+
+        <!-- Destination Asset -->
+        <div class="bg-card-background border border-border-subtle rounded-xl p-gutter-md flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-muted-text">دریافت می‌کنید (تخمینی)</span>
+            <span class="text-body-sm text-muted-text">نرخ دمو</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <select aria-label="دارایی مقصد" class="rounded-lg border border-border-subtle bg-main-background px-3 py-2 font-label text-label-md text-primary-text">
+              <option>USDT (نمونه)</option>
+              <option>BTC (نمونه)</option>
+            </select>
+            <input type="text" dir="ltr" readonly value="159.68" aria-label="مبلغ دریافتی" class="flex-1 min-w-0 rounded-lg border border-border-subtle bg-surface-subtle px-3 py-2 font-mono text-title-md tabular-nums text-primary-text text-left">
+          </div>
+        </div>
+
+        <!-- Quote Summary -->
+        <div class="bg-card-background border border-border-subtle rounded-xl p-gutter-md flex flex-col gap-2 text-body-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-muted-text">نرخ تبدیل (نمایشی):</span>
+            <span class="font-mono tabular-nums text-primary-text">۱ USDT = ۶۲,۵۰۰ تومان</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-muted-text">کارمزد تخمینی (دمو):</span>
+            <span class="font-mono tabular-nums text-primary-text">۲۰,۰۰۰ تومان</span>
+          </div>
+        </div>
+
+        <button type="button" onclick="showStep(&#39;review&#39;)" class="w-full py-3 rounded-xl bg-teal-text text-on-teal-text font-label text-label-lg">بررسی و پیش‌نمایش تبدیل</button>
+      </section>
+
+      <!-- Step 2: Review & Confirmation -->
+      <section id="ex-review" hidden class="bg-card-background border border-border-subtle rounded-xl p-gutter-md flex flex-col gap-4">
+        <h2 class="font-title text-title-md text-primary-text">تأیید نهایی تبدیل (نمایشی)</h2>
+        <div class="bg-main-background border border-border-subtle rounded-lg p-3 flex flex-col gap-2 text-body-sm">
+          <div class="flex justify-between"><span class="text-muted-text">مبلغ پرداختی:</span><span class="font-mono tabular-nums text-primary-text">۱۰,۰۰۰,۰۰۰ تومان</span></div>
+          <div class="flex justify-between"><span class="text-muted-text">مبلغ دریافتی نهایی:</span><span class="font-mono tabular-nums text-teal-text font-semibold">۱۵۹.۶۸ USDT</span></div>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" onclick="showStep(&#39;form&#39;)" class="flex-1 py-2.5 rounded-lg bg-surface-subtle text-primary-text font-label text-label-md">بازگشت</button>
+          <button type="button" onclick="showStep(&#39;done&#39;)" class="flex-1 py-2.5 rounded-lg bg-teal-text text-on-teal-text font-label text-label-md">تأیید تبدیل</button>
+        </div>
+      </section>
+
+      <!-- Step 3: Result -->
+      <section id="ex-done" hidden class="bg-card-background border border-border-subtle rounded-xl p-gutter-md flex flex-col items-center text-center gap-3">
+        <span class="w-12 h-12 rounded-full bg-positive-surface text-on-positive-surface flex items-center justify-center"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span></span>
+        <h2 class="font-title text-title-md text-primary-text">تبدیل نمایشی ثبت شد</h2>
+        <p class="text-body-sm text-muted-text">۱۵۹.۶۸ USDT (نمونه) در پیش‌نمایش به کیف پول اضافه شد.</p>
+        <button type="button" onclick="showStep(&#39;form&#39;)" class="w-full py-2.5 rounded-lg bg-primary-navy text-on-primary-navy font-label text-label-md">تبدیل جدید</button>
+      </section>
+    </main>
+
+    <nav aria-label="ناوبری موبایل" class="fixed bottom-0 inset-x-0 z-40 h-[68px] bg-card-background border-t border-border-subtle grid grid-cols-5">
+      <a href="../dashboard-mobile/DashboardMobile.html" class="flex flex-col items-center justify-center gap-1 text-muted-text">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm">خانه</span>
+      </a>
+      <a href="../dashboard-markets-mobile/MarketsMobile.html" class="flex flex-col items-center justify-center gap-1 text-muted-text">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+        <span class="font-label text-label-sm">بازار</span>
+      </a>
+      <a href="InstantExchangeMobile.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 text-teal-text border-t-2 border-teal-text">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">swap_horiz</span>
+        <span class="font-label text-label-sm font-semibold">معامله</span>
+      </a>
+      <a href="../dashboard-wallet-mobile/WalletMobile.html" class="flex flex-col items-center justify-center gap-1 text-muted-text">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+        <span class="font-label text-label-sm">کیف پول</span>
+      </a>
+      <a href="../dashboard-profile-mobile/ProfileSecurityMobile.html" class="flex flex-col items-center justify-center gap-1 text-muted-text">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm">حساب</span>
+      </a>
+    </nav>
+  </div>
+  <script>
+    function showStep(s) {
+      document.getElementById('ex-form').hidden = s !== 'form';
+      document.getElementById('ex-review').hidden = s !== 'review';
+      document.getElementById('ex-done').hidden = s !== 'done';
+    }
+    function swapAssets() {}
+  </script>
+
+
+</body></html>

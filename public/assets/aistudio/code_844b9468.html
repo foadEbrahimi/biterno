@@ -1,0 +1,222 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>داشبورد تبلت — بیترنو (Biterno)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        // Approved Biterno Brand Identity Tokens (Single Source of Truth)
+        'brand-bg': '#111416',
+        'brand-surface': '#1B2123',
+        'brand-elevated': '#252D2F',
+        'brand-lime': '#B8E45A',
+        'brand-on-lime': '#111416',
+        'brand-soft-light': '#E7EDE1',
+        'brand-light-bg': '#F7F8F4',
+        'brand-text': '#F2F4EF',
+        'brand-text-muted': '#A0AAA3',
+        'brand-border': '#343D3E',
+        'brand-light-text': '#111416',
+        'brand-light-muted': '#434E48',
+        'brand-success': '#35B879',
+        'brand-danger': '#F06D67',
+        'brand-warning': '#E8B85C',
+
+        // Semantic Alias Tokens (Unified across all existing Biterno screens)
+        'primary-navy': '#111416',
+        'on-primary-navy': '#F2F4EF',
+        'midnight-blue': '#1B2123',
+        'on-midnight-blue': '#F2F4EF',
+        'secondary-navy': '#252D2F',
+        'on-secondary-navy': '#F2F4EF',
+        'teal-accent': '#B8E45A',
+        'bright-teal': '#B8E45A',
+        'on-bright-teal': '#111416',
+        'teal-text': '#B8E45A',
+        'on-teal-text': '#111416',
+        'soft-mint': '#E7EDE1',
+        'on-soft-mint': '#111416',
+        'main-background': '#111416',
+        'card-background': '#1B2123',
+        'surface-subtle': '#252D2F',
+        'primary-text': '#F2F4EF',
+        'secondary-text': '#A0AAA3',
+        'muted-text': '#A0AAA3',
+        'border-subtle': '#343D3E',
+        'border-strong': '#343D3E',
+        'positive': '#35B879',
+        'positive-surface': '#132A21',
+        'on-positive-surface': '#35B879',
+        'negative': '#F06D67',
+        'negative-surface': '#2E1818',
+        'on-negative-surface': '#F06D67',
+        'warning-surface': '#2D2412',
+        'on-warning-surface': '#E8B85C',
+        'light-primary': '#111416',
+        'light-on-primary': '#F2F4EF',
+        'light-surface': '#F7F8F4',
+        'light-on-surface': '#111416',
+        'light-surface-container': '#E7EDE1',
+        'light-on-surface-container': '#111416',
+        'light-outline': '#343D3E',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '48px',
+        'section-lg': '64px',
+        'page-margin-desktop': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Estedad"', 'sans-serif'],
+        'headline': ['"Estedad"', 'sans-serif'],
+        'title': ['"Estedad"', 'sans-serif'],
+        'body': ['"Estedad"', 'sans-serif'],
+        'label': ['"Estedad"', 'sans-serif'],
+        'mono': ['"Inter"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '58px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-main-background text-primary-text font-body antialiased overflow-x-hidden selection:bg-soft-mint selection:text-on-soft-mint">
+  <div class="min-h-[1024px] flex bg-main-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Collapsible Tablet Sidebar (768px collapsed rail by default, expandable drawer) -->
+    <aside id="tab-aside" class="w-[76px] shrink-0 bg-card-background border-l border-border-subtle min-h-[1024px] flex flex-col items-center py-4 gap-4" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <button type="button" onclick="toggleTabletDrawer()" class="w-10 h-10 rounded-lg bg-surface-subtle text-primary-text flex items-center justify-center" aria-label="باز کردن منو">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+      </button>
+      <nav aria-label="منوی فشرده تبلت" class="flex flex-col gap-2 w-full px-2">
+        <a href="../dashboard-desktop/Dashboard.html" aria-current="page" class="h-11 rounded-lg bg-primary-navy text-on-primary-navy flex items-center justify-center" title="داشبورد"><span class="material-symbols-outlined text-title-md text-bright-teal" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span></a>
+        <a href="../dashboard-markets/Markets.html" class="h-11 rounded-lg text-muted-text hover:bg-surface-subtle flex items-center justify-center" title="بازارها"><span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span></a>
+        <a href="../dashboard-exchange/InstantExchange.html" class="h-11 rounded-lg text-muted-text hover:bg-surface-subtle flex items-center justify-center" title="تبدیل فوری"><span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_horiz</span></a>
+        <a href="../dashboard-wallet/WalletOverview.html" class="h-11 rounded-lg text-muted-text hover:bg-surface-subtle flex items-center justify-center" title="کیف پول"><span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span></a>
+        <a href="../dashboard-bots/BotsOverview.html" class="h-11 rounded-lg text-muted-text hover:bg-surface-subtle flex items-center justify-center" title="ربات‌ها"><span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span></a>
+        <a href="../dashboard-support/SupportOverview.html" class="h-11 rounded-lg text-muted-text hover:bg-surface-subtle flex items-center justify-center" title="پشتیبانی"><span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span></a>
+      </nav>
+    </aside>
+
+    <!-- Tablet Drawer Overlay (Interactive) -->
+    <div id="tab-drawer" hidden class="fixed inset-0 z-50 bg-primary-navy/40 flex">
+      <div class="w-[260px] bg-card-background min-h-[1024px] p-4 flex flex-col gap-3 shadow-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex items-center justify-between pb-3 border-b border-border-subtle">
+          <span class="font-title text-title-md text-primary-text">منوی بیترنو</span>
+          <button type="button" onclick="toggleTabletDrawer()" class="w-8 h-8 rounded bg-surface-subtle text-primary-text flex items-center justify-center" aria-label="بستن منو"><span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span></button>
+        </div>
+        <a href="../dashboard-desktop/Dashboard.html" class="px-3 py-2 rounded-md bg-primary-navy text-on-primary-navy font-label text-label-md">داشبورد</a>
+        <a href="../dashboard-markets/Markets.html" class="px-3 py-2 rounded-md text-primary-text font-label text-label-md">بازار ارزها</a>
+        <a href="../dashboard-exchange/InstantExchange.html" class="px-3 py-2 rounded-md text-primary-text font-label text-label-md">خریدوفروش سریع</a>
+        <a href="../dashboard-wallet/WalletOverview.html" class="px-3 py-2 rounded-md text-primary-text font-label text-label-md">کیف پول</a>
+      </div>
+    </div>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-[68px] bg-card-background border-b border-border-subtle px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-30">
+        <div class="flex flex-col">
+          <h1 class="font-headline text-headline-sm text-primary-text leading-tight">نمای تبلت داشبورد</h1>
+          <span class="text-body-sm text-muted-text">نوار کناری جمع‌شونده و چیدمان ۲ ستونه در عرض ۷۶۸ پیکسل</span>
+        </div>
+        <a href="../dashboard-exchange/InstantExchange.html" class="px-4 py-2 rounded-md bg-teal-text text-on-teal-text font-label text-label-md whitespace-nowrap">تبدیل فوری</a>
+      </header>
+
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- 2-column summary grid on tablet -->
+        <section class="grid grid-cols-2 gap-gutter-md">
+          <div class="bg-gradient-to-br from-primary-navy to-midnight-blue text-on-primary-navy rounded-xl p-gutter-md flex flex-col gap-1">
+            <span class="text-body-sm text-slate-300">ارزش کل پرتفوی (دمو)</span>
+            <span class="font-headline text-headline-md font-mono tabular-nums">۱۲۸,۴۵۰,۰۰۰ تومان</span>
+          </div>
+          <div class="bg-card-background border border-border-subtle rounded-xl p-gutter-md flex flex-col gap-1">
+            <span class="text-body-sm text-muted-text">موجودی در دسترس (دمو)</span>
+            <span class="font-headline text-headline-md font-mono tabular-nums text-primary-text">۴۲,۸۰۰,۰۰۰ تومان</span>
+          </div>
+        </section>
+
+        <!-- Chart + Quick Exchange 2-col transition -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <div class="bg-card-background border border-border-subtle rounded-xl p-gutter-md flex flex-col gap-3">
+            <h2 class="font-title text-title-md text-primary-text">نمودار عملکرد (دمو)</h2>
+            <svg viewBox="0 0 320 120" class="w-full h-32 overflow-visible" role="img" aria-label="نمودار عملکرد تبلت">
+              <line x1="0" y1="30" x2="320" y2="30" stroke="#343D3E" stroke-dasharray="3 3"></line>
+              <line x1="0" y1="80" x2="320" y2="80" stroke="#343D3E" stroke-dasharray="3 3"></line>
+              <path d="M 0 92 L 60 75 L 120 82 L 180 50 L 240 58 L 320 22" fill="none" stroke="#B8E45A" stroke-width="2.5" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="bg-card-background border border-border-subtle rounded-xl p-gutter-md flex flex-col gap-3">
+            <h2 class="font-title text-title-md text-primary-text">دارایی‌های منتخب (دمو)</h2>
+            <div class="flex flex-col divide-y divide-border-subtle text-body-sm">
+              <div class="py-2 flex justify-between"><span class="text-primary-text font-medium">تومان (IRR)</span><span class="font-mono tabular-nums text-primary-text">۴۲,۸۰۰,۰۰۰</span></div>
+              <div class="py-2 flex justify-between"><span class="text-primary-text font-medium">تتر (USDT - نمونه)</span><span class="font-mono tabular-nums text-primary-text">۹۵۰.۰۰</span></div>
+              <div class="py-2 flex justify-between"><span class="text-primary-text font-medium">بیت‌کوین (BTC - نمونه)</span><span class="font-mono tabular-nums text-primary-text">۰.۰۰۸۵</span></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script>
+    function toggleTabletDrawer() {
+      const d = document.getElementById('tab-drawer');
+      d.hidden = !d.hidden;
+    }
+  </script>
+
+
+</body></html>

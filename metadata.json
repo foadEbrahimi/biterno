@@ -1,0 +1,6 @@
+{
+  "name": "Biterno — Digital Asset & Fiat Exchange",
+  "description": "Modern Persian-first instant cryptocurrency and fiat currency exchange platform with live market rates, precision converter, and portfolio dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

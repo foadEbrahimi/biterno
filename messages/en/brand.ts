@@ -1,0 +1,26 @@
+export const brandEn = {
+  eyebrow: '01 / BRAND IDENTITY PROPOSAL',
+  title: 'Biterno Brand Identity & Logo System',
+  subtitle: 'Built around the approved Concept 01 interlocked channel mark, Dark Premium palette, and Estedad + Inter typography.',
+  approvedBadge: 'Approved Concept 01',
+  variationsTitle: 'Approved Logo System Variations',
+  variations: [
+    { id: 'horizontal', title: '1. Primary Horizontal Lockup', desc: 'Main usage in landing headers and brand navigation' },
+    { id: 'symbol', title: '2. Standalone Symbol', desc: 'Avatars, watermarks, and compact UI badges' },
+    { id: 'mono-dark', title: '3. Monochrome Dark (On Light)', desc: 'For #F7F8F4 light contrast sections and documents' },
+    { id: 'mono-light', title: '4. Monochrome Light (On Dark)', desc: 'Neutral high-contrast overlay on dark surfaces' },
+    { id: 'favicon', title: '5. App Icon & Favicon', desc: 'Tuned for legibility at 16px and 32px sizes' },
+  ],
+  paletteTitle: 'Approved Palette (Dark Charcoal + Selective Lime)',
+  typographyTitle: 'Typography Hierarchy (Estedad + Inter)',
+  designSystem: {
+    eyebrow: '02 / UNIFIED DESIGN SYSTEM',
+    title: 'Biterno Unified Design System',
+    subtitle: 'Interactive component & token showcase covering semantic colors, typography, buttons, inputs, badges, tabs, and tabular financial tables.',
+    tokensTitle: 'Semantic Color Tokens',
+    buttonsTitle: 'Button Variants & Interactive States',
+    inputsTitle: 'Inputs & Financial Controls',
+    badgesTitle: 'Semantic Badges & Alerts',
+    sampleTableTitle: 'Tabular Financial Table Specimen',
+  },
+} as const;

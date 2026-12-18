@@ -1,0 +1,288 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نشست‌ها و دستگاه‌ها — داشبورد بیترنو (Biterno)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        // Approved Biterno Brand Identity Tokens (Single Source of Truth)
+        'brand-bg': '#111416',
+        'brand-surface': '#1B2123',
+        'brand-elevated': '#252D2F',
+        'brand-lime': '#B8E45A',
+        'brand-on-lime': '#111416',
+        'brand-soft-light': '#E7EDE1',
+        'brand-light-bg': '#F7F8F4',
+        'brand-text': '#F2F4EF',
+        'brand-text-muted': '#A0AAA3',
+        'brand-border': '#343D3E',
+        'brand-light-text': '#111416',
+        'brand-light-muted': '#434E48',
+        'brand-success': '#35B879',
+        'brand-danger': '#F06D67',
+        'brand-warning': '#E8B85C',
+
+        // Semantic Alias Tokens (Unified across all existing Biterno screens)
+        'primary-navy': '#111416',
+        'on-primary-navy': '#F2F4EF',
+        'midnight-blue': '#1B2123',
+        'on-midnight-blue': '#F2F4EF',
+        'secondary-navy': '#252D2F',
+        'on-secondary-navy': '#F2F4EF',
+        'teal-accent': '#B8E45A',
+        'bright-teal': '#B8E45A',
+        'on-bright-teal': '#111416',
+        'teal-text': '#B8E45A',
+        'on-teal-text': '#111416',
+        'soft-mint': '#E7EDE1',
+        'on-soft-mint': '#111416',
+        'main-background': '#111416',
+        'card-background': '#1B2123',
+        'surface-subtle': '#252D2F',
+        'primary-text': '#F2F4EF',
+        'secondary-text': '#A0AAA3',
+        'muted-text': '#A0AAA3',
+        'border-subtle': '#343D3E',
+        'border-strong': '#343D3E',
+        'positive': '#35B879',
+        'positive-surface': '#132A21',
+        'on-positive-surface': '#35B879',
+        'negative': '#F06D67',
+        'negative-surface': '#2E1818',
+        'on-negative-surface': '#F06D67',
+        'warning-surface': '#2D2412',
+        'on-warning-surface': '#E8B85C',
+        'light-primary': '#111416',
+        'light-on-primary': '#F2F4EF',
+        'light-surface': '#F7F8F4',
+        'light-on-surface': '#111416',
+        'light-surface-container': '#E7EDE1',
+        'light-on-surface-container': '#111416',
+        'light-outline': '#343D3E',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '48px',
+        'section-lg': '64px',
+        'page-margin-desktop': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Estedad"', 'sans-serif'],
+        'headline': ['"Estedad"', 'sans-serif'],
+        'title': ['"Estedad"', 'sans-serif'],
+        'body': ['"Estedad"', 'sans-serif'],
+        'label': ['"Estedad"', 'sans-serif'],
+        'mono': ['"Inter"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '58px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-main-background text-primary-text font-body antialiased selection:bg-soft-mint selection:text-on-soft-mint">
+  <div class="min-h-[1024px] flex bg-main-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="hidden lg:flex lg:flex-col w-[272px] shrink-0 bg-card-background border-l border-border-subtle min-h-[1024px] justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-[76px] px-gutter-lg flex items-center justify-between border-b border-border-subtle">
+          <a href="../home-desktop/Homepage.html" class="flex items-center gap-gutter-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent rounded">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M5 14C5 9.58172 8.58172 6 13 6H25L20 12.5H13.5C12.1193 12.5 11 13.6193 11 15V18H21.5L16.5 24.5H5V14Z" fill="#B8E45A"></path><path d="M31 22C31 26.4183 27.4183 30 23 30H11L16 23.5H22.5C23.8807 23.5 25 22.3807 25 21V18H14.5L19.5 11.5H31V22Z" fill="#F2F4EF"></path></svg>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary-text leading-none">بیترنو</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted-text tracking-wider mt-0.5">biterno</span>
+            </div>
+          </a>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-surface-subtle text-muted-text border border-border-subtle whitespace-nowrap">پنل کاربری</span>
+        </div>
+        <nav aria-label="منوی اصلی داشبورد" class="p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <a href="../dashboard-desktop/Dashboard.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded-md text-primary-text hover:bg-surface-subtle  focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent"><span class="material-symbols-outlined text-title-md text-muted-text" aria-hidden="true">dashboard</span><span data-design-text-token="body-md" class="font-body text-body-md">داشبورد</span></a>
+            <a href="../dashboard-security/SecurityCenter.html" aria-current="page" class="flex items-center justify-between px-3 py-2.5 rounded-md bg-primary-navy text-on-primary-navy  focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">
+              <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-title-md text-bright-teal" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shield</span><span data-design-text-token="label-lg" class="font-label text-label-lg">امنیت</span></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-bright-teal" aria-hidden="true"></span>
+            </a>
+          </div>
+        </nav>
+      </div>
+      <div class="p-gutter-md border-t border-border-subtle">
+        <div class="bg-main-background border border-border-subtle rounded-lg p-3 flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-title-md text-teal-text mt-0.5 shrink-0" aria-hidden="true">info</span>
+          <p data-design-text-token="body-sm" class="text-body-sm text-muted-text">اطلاعات دستگاه‌ها و موقعیت‌ها صرفاً نمایشی (دمو) هستند.</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-[76px] bg-card-background border-b border-border-subtle px-page-margin-mobile lg:px-gutter-xl flex items-center justify-between gap-gutter-md sticky top-0 z-30">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <a href="../dashboard-security/SecurityCenter.html" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-surface-subtle text-primary-text hover:bg-border-subtle  focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent" aria-label="بازگشت به مرکز امنیت">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary-text leading-tight">نشست‌ها و دستگاه‌ها</h1>
+            <p data-design-text-token="body-sm" class="text-body-sm text-muted-text hidden sm:block">مدیریت دستگاه‌های متصل به حساب کاربری (داده‌های نمایشی)</p>
+          </div>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;revoke-all-modal&#39;).hidden = false;" class="px-4 py-2 rounded-md bg-negative-surface text-on-negative-surface hover:bg-negative hover:text-on-primary-navy font-label text-label-md whitespace-nowrap  focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">لغو همه نشست‌های دیگر</button>
+      </header>
+
+      <main class="flex-1 px-page-margin-mobile lg:px-gutter-xl py-gutter-lg max-w-[1100px] w-full mx-auto flex flex-col gap-gutter-lg">
+        <div id="revoked-banner" hidden class="bg-positive-surface border border-border-subtle rounded-xl p-gutter-md flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-title-md text-on-positive-surface shrink-0" aria-hidden="true">check_circle</span>
+          <p data-design-text-token="body-md" class="text-body-md text-on-positive-surface">نشست انتخاب‌شده در پیش‌نمایش نمایشی لغو شد.</p>
+        </div>
+
+        <section class="bg-card-background border border-border-subtle rounded-xl divide-y divide-border-subtle shadow-sm">
+          <!-- Current Session -->
+          <div class="p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-3.5">
+              <span class="w-11 h-11 rounded-xl bg-soft-mint text-on-soft-mint flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">laptop_mac</span></span>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-primary-text">دسکتاپ نمونه • مرورگر Chrome</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-positive-surface text-on-positive-surface whitespace-nowrap">نشست فعلی</span>
+                </div>
+                <div class="flex items-center gap-3 flex-wrap text-body-sm text-muted-text">
+                  <span>موقعیت تقریبی: نمونه نمایشی A</span>
+                  <span aria-hidden="true">•</span>
+                  <span class="tabular-nums">آخرین فعالیت: هم‌اکنون</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" onclick="document.getElementById(&#39;detail-modal&#39;).hidden = false;" class="px-3.5 py-2 rounded-md bg-surface-subtle text-primary-text font-label text-label-md whitespace-nowrap self-start sm:self-center focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">جزئیات نشست</button>
+          </div>
+
+          <!-- Other Session 1 -->
+          <div id="session-row-2" class="p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-3.5">
+              <span class="w-11 h-11 rounded-xl bg-surface-subtle text-primary-text flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">smartphone</span></span>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-primary-text">موبایل نمونه • مرورگر Safari</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-surface-subtle text-muted-text whitespace-nowrap">فعال</span>
+                </div>
+                <div class="flex items-center gap-3 flex-wrap text-body-sm text-muted-text">
+                  <span>موقعیت تقریبی: نمونه نمایشی B</span>
+                  <span aria-hidden="true">•</span>
+                  <span class="tabular-nums">آخرین فعالیت: ۲ ساعت پیش</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 self-start sm:self-center">
+              <button type="button" onclick="document.getElementById(&#39;detail-modal&#39;).hidden = false;" class="px-3.5 py-2 rounded-md bg-surface-subtle text-primary-text font-label text-label-md whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">جزئیات</button>
+              <button type="button" onclick="document.getElementById(&#39;session-row-2&#39;).hidden = true; document.getElementById(&#39;revoked-banner&#39;).hidden = false;" class="px-3.5 py-2 rounded-md bg-negative-surface text-on-negative-surface font-label text-label-md whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">لغو نشست</button>
+            </div>
+          </div>
+
+          <!-- Other Session 2 -->
+          <div id="session-row-3" class="p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex items-start gap-3.5">
+              <span class="w-11 h-11 rounded-xl bg-surface-subtle text-primary-text flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">tablet_mac</span></span>
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-primary-text">تبلت نمونه • مرورگر Firefox</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-surface-subtle text-muted-text whitespace-nowrap">غیرفعال</span>
+                </div>
+                <div class="flex items-center gap-3 flex-wrap text-body-sm text-muted-text">
+                  <span>موقعیت تقریبی: نمونه نمایشی C</span>
+                  <span aria-hidden="true">•</span>
+                  <span class="tabular-nums">آخرین فعالیت: ۳ روز پیش</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 self-start sm:self-center">
+              <button type="button" onclick="document.getElementById(&#39;detail-modal&#39;).hidden = false;" class="px-3.5 py-2 rounded-md bg-surface-subtle text-primary-text font-label text-label-md whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">جزئیات</button>
+              <button type="button" onclick="document.getElementById(&#39;session-row-3&#39;).hidden = true; document.getElementById(&#39;revoked-banner&#39;).hidden = false;" class="px-3.5 py-2 rounded-md bg-negative-surface text-on-negative-surface font-label text-label-md whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">لغو نشست</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Session Detail Modal -->
+  <div id="detail-modal" hidden class="fixed inset-0 z-50 bg-primary-navy/60 flex items-center justify-center p-4">
+    <div class="bg-card-background border border-border-subtle rounded-xl max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md shadow-lg">
+      <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary-text">جزئیات نشست (نمایشی)</h3>
+      <div class="flex flex-col divide-y divide-border-subtle text-body-sm">
+        <div class="py-2.5 flex justify-between"><span class="text-muted-text">دستگاه</span><span class="text-primary-text font-label">دسکتاپ نمونه</span></div>
+        <div class="py-2.5 flex justify-between"><span class="text-muted-text">مرورگر</span><span class="text-primary-text font-label">Chrome (نمونه)</span></div>
+        <div class="py-2.5 flex justify-between"><span class="text-muted-text">موقعیت تقریبی</span><span class="text-primary-text font-label">منطقه نمایشی A</span></div>
+        <div class="py-2.5 flex justify-between"><span class="text-muted-text">شناسه نشست</span><span class="font-mono text-primary-text">SES-DEMO-01</span></div>
+      </div>
+      <div class="flex justify-end">
+        <button type="button" onclick="document.getElementById(&#39;detail-modal&#39;).hidden = true;" class="px-5 py-2 rounded-md bg-primary-navy text-on-primary-navy font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">بستن</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Revoke All Confirmation Modal -->
+  <div id="revoke-all-modal" hidden class="fixed inset-0 z-50 bg-primary-navy/60 flex items-center justify-center p-4">
+    <div class="bg-card-background border border-border-subtle rounded-xl max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md shadow-lg">
+      <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary-text">لغو همه نشست‌های دیگر</h3>
+      <p data-design-text-token="body-md" class="text-body-md text-muted-text">با تایید این عملیات، تمام نشست‌های دیگر به جز نشست فعلی در پیش‌نمایش نمایشی بسته می‌شوند.</p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button type="button" onclick="document.getElementById(&#39;revoke-all-modal&#39;).hidden = true;" class="px-4 py-2 rounded-md bg-surface-subtle text-primary-text font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">انصراف</button>
+        <button type="button" onclick="document.getElementById(&#39;revoke-all-modal&#39;).hidden = true; document.getElementById(&#39;session-row-2&#39;).hidden = true; document.getElementById(&#39;session-row-3&#39;).hidden = true; document.getElementById(&#39;revoked-banner&#39;).hidden = false;" class="px-5 py-2 rounded-md bg-negative text-on-primary-navy font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent">تأیید و لغو</button>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

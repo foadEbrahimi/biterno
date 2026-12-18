@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  /* Approved Biterno Brand Identity Tokens (Single Source of Truth) */
+  --color-brand-bg: #111416;
+  --color-brand-surface: #1B2123;
+  --color-brand-elevated: #252D2F;
+  --color-brand-lime: #B8E45A;
+  --color-brand-on-lime: #111416;
+  --color-brand-soft-light: #E7EDE1;
+  --color-brand-light-bg: #F7F8F4;
+  --color-brand-text: #F2F4EF;
+  --color-brand-text-muted: #A0AAA3;
+  --color-brand-border: #343D3E;
+  --color-brand-light-text: #111416;
+  --color-brand-light-muted: #434E48;
+  --color-brand-success: #35B879;
+  --color-brand-danger: #F06D67;
+  --color-brand-warning: #E8B85C;
+
+  /* Semantic Alias Tokens */
+  --color-primary-navy: #111416;
+  --color-on-primary-navy: #F2F4EF;
+  --color-midnight-blue: #1B2123;
+  --color-on-midnight-blue: #F2F4EF;
+  --color-secondary-navy: #252D2F;
+  --color-on-secondary-navy: #F2F4EF;
+  --color-teal-accent: #B8E45A;
+  --color-bright-teal: #B8E45A;
+  --color-on-bright-teal: #111416;
+  --color-teal-text: #B8E45A;
+  --color-on-teal-text: #111416;
+  --color-soft-mint: #E7EDE1;
+  --color-on-soft-mint: #111416;
+  --color-main-background: #111416;
+  --color-card-background: #1B2123;
+  --color-surface-subtle: #252D2F;
+  --color-primary-text: #F2F4EF;
+  --color-secondary-text: #A0AAA3;
+  --color-muted-text: #A0AAA3;
+  --color-border-subtle: #343D3E;
+  --color-border-strong: #343D3E;
+  --color-positive: #35B879;
+  --color-positive-surface: #132A21;
+  --color-on-positive-surface: #35B879;
+  --color-negative: #F06D67;
+  --color-negative-surface: #2E1818;
+  --color-on-negative-surface: #F06D67;
+  --color-warning-surface: #2D2412;
+  --color-on-warning-surface: #E8B85C;
+  --color-light-primary: #111416;
+  --color-light-on-primary: #F2F4EF;
+  --color-light-surface: #F7F8F4;
+  --color-light-on-surface: #111416;
+  --color-light-surface-container: #E7EDE1;
+  --color-light-on-surface-container: #111416;
+  --color-light-outline: #343D3E;
+
+  /* Typography */
+  --font-display: "Estedad", "Vazirmatn", system-ui, sans-serif;
+  --font-headline: "Estedad", "Vazirmatn", system-ui, sans-serif;
+  --font-title: "Estedad", "Vazirmatn", system-ui, sans-serif;
+  --font-body: "Estedad", "Vazirmatn", system-ui, sans-serif;
+  --font-label: "Estedad", "Vazirmatn", system-ui, sans-serif;
+  --font-mono: "Inter", ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section-md: 48px;
+  --spacing-section-lg: 64px;
+  --spacing-page-margin-desktop: 24px;
+  --spacing-page-margin-mobile: 16px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #111416;
+    color: #F2F4EF;
+    font-family: var(--font-body);
+  }
+}
+
+.hero-grid {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

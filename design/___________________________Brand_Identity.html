@@ -1,0 +1,400 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>هویت بصری و سیستم لوگوی بیترنو — Brand Identity Proposal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="357b48f3a55d5550===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        // Approved Biterno Brand Identity Tokens (Single Source of Truth)
+        'brand-bg': '#111416',
+        'brand-surface': '#1B2123',
+        'brand-elevated': '#252D2F',
+        'brand-lime': '#B8E45A',
+        'brand-on-lime': '#111416',
+        'brand-soft-light': '#E7EDE1',
+        'brand-light-bg': '#F7F8F4',
+        'brand-text': '#F2F4EF',
+        'brand-text-muted': '#A0AAA3',
+        'brand-border': '#343D3E',
+        'brand-light-text': '#111416',
+        'brand-light-muted': '#434E48',
+        'brand-success': '#35B879',
+        'brand-danger': '#F06D67',
+        'brand-warning': '#E8B85C',
+
+        // Semantic Alias Tokens (Unified across all existing Biterno screens)
+        'primary-navy': '#111416',
+        'on-primary-navy': '#F2F4EF',
+        'midnight-blue': '#1B2123',
+        'on-midnight-blue': '#F2F4EF',
+        'secondary-navy': '#252D2F',
+        'on-secondary-navy': '#F2F4EF',
+        'teal-accent': '#B8E45A',
+        'bright-teal': '#B8E45A',
+        'on-bright-teal': '#111416',
+        'teal-text': '#B8E45A',
+        'on-teal-text': '#111416',
+        'soft-mint': '#E7EDE1',
+        'on-soft-mint': '#111416',
+        'main-background': '#111416',
+        'card-background': '#1B2123',
+        'surface-subtle': '#252D2F',
+        'primary-text': '#F2F4EF',
+        'secondary-text': '#A0AAA3',
+        'muted-text': '#A0AAA3',
+        'border-subtle': '#343D3E',
+        'border-strong': '#343D3E',
+        'positive': '#35B879',
+        'positive-surface': '#132A21',
+        'on-positive-surface': '#35B879',
+        'negative': '#F06D67',
+        'negative-surface': '#2E1818',
+        'on-negative-surface': '#F06D67',
+        'warning-surface': '#2D2412',
+        'on-warning-surface': '#E8B85C',
+        'light-primary': '#111416',
+        'light-on-primary': '#F2F4EF',
+        'light-surface': '#F7F8F4',
+        'light-on-surface': '#111416',
+        'light-surface-container': '#E7EDE1',
+        'light-on-surface-container': '#111416',
+        'light-outline': '#343D3E',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '48px',
+        'section-lg': '64px',
+        'page-margin-desktop': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Estedad"', 'sans-serif'],
+        'headline': ['"Estedad"', 'sans-serif'],
+        'title': ['"Estedad"', 'sans-serif'],
+        'body': ['"Estedad"', 'sans-serif'],
+        'label': ['"Estedad"', 'sans-serif'],
+        'mono': ['"Inter"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '58px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-brand-bg text-brand-text font-body antialiased selection:bg-brand-lime selection:text-brand-on-lime">
+  <div class="min-h-screen flex flex-col bg-brand-bg">
+    <!-- Top Brand Reference Header -->
+    <header class="h-[76px] bg-brand-surface border-b border-brand-border px-gutter-xl flex items-center justify-between sticky top-0 z-30">
+      <div class="flex items-center gap-3">
+        <!-- Recommended Concept 1 Symbol -->
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="9" fill="#111416" stroke="#343D3E"></rect>
+          <path d="M9 14.5C9 11.4624 11.4624 9 14.5 9H22.5L18.5 14H14.5C13.9477 14 13.5 14.4477 13.5 15V17.5H20.5L16.5 22.5H9V14.5Z" fill="#B8E45A"></path>
+          <path d="M27 21.5C27 24.5376 24.5376 27 21.5 27H13.5L17.5 22H21.5C22.0523 22 22.5 21.5523 22.5 21V18.5H15.5L19.5 13.5H27V21.5Z" fill="#F2F4EF"></path>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-title text-title-md text-brand-text leading-none">مرجع هویت بصری و لوگوی بیترنو</span>
+          <span class="font-mono text-mono-sm text-brand-text-muted mt-0.5" dir="ltr">biterno — Brand Identity Proposal</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="font-label text-label-sm px-3 py-1 rounded-full bg-brand-elevated border border-brand-border text-brand-lime">پیشنهاد طراحی (پیش‌نویس)</span>
+        <a href="../home-desktop/Homepage.html" class="px-4 py-2 rounded-md bg-brand-lime text-brand-on-lime font-label text-label-md">مشاهده صفحه فرود</a>
+      </div>
+    </header>
+
+    <main class="flex-1 px-gutter-xl py-gutter-xl max-w-[1360px] w-full mx-auto flex flex-col gap-section-md">
+
+      <!-- 1. Abstract Logo Concepts Exploration (4 Genuinely Different Concepts) -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-end justify-between border-b border-brand-border pb-3">
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-mono-sm text-brand-lime uppercase" dir="ltr">01 / ABSTRACT LOGO CONCEPTS</span>
+            <h1 class="font-headline text-headline-md text-brand-text">ایده‌های انتزاعی نشان تجاری (پیش‌نهاد طراحی)</h1>
+          </div>
+          <span class="text-body-sm text-brand-text-muted">۴ ساختار هندسی متمایز — بدون استفاده از نمادهای کلیشه‌ای سکه یا B دایره‌ای</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <!-- Concept 1 (Recommended) -->
+          <article class="bg-brand-surface border-2 border-brand-lime rounded-xl p-gutter-lg flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-brand-lime" dir="ltr">CONCEPT 01</span>
+              <span class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-brand-lime text-brand-on-lime">پیشنهاد منتخب</span>
+            </div>
+            <div class="h-32 rounded-lg bg-brand-bg border border-brand-border flex items-center justify-center">
+              <svg width="72" height="72" viewBox="0 0 36 36" fill="none" aria-label="ایده ۱: کانال‌های جریان درهم‌تنیده">
+                <path d="M5 14C5 9.58172 8.58172 6 13 6H25L20 12.5H13.5C12.1193 12.5 11 13.6193 11 15V18H21.5L16.5 24.5H5V14Z" fill="#B8E45A"></path>
+                <path d="M31 22C31 26.4183 27.4183 30 23 30H11L16 23.5H22.5C23.8807 23.5 25 22.3807 25 21V18H14.5L19.5 11.5H31V22Z" fill="#F2F4EF"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h2 class="font-title text-title-md text-brand-text">گره جریان درهم‌تنیده</h2>
+              <p class="text-body-sm text-brand-text-muted">دو مسیر هم‌ساخت در جهت مخالف که جریان پیوسته تبدیل و تعادل دوطرفه دارایی را نشان می‌دهد.</p>
+            </div>
+          </article>
+
+          <!-- Concept 2 -->
+          <article class="bg-brand-surface border border-brand-border rounded-xl p-gutter-lg flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-brand-text-muted" dir="ltr">CONCEPT 02</span>
+              <span class="font-label text-label-sm px-2 py-0.5 rounded-full bg-brand-elevated text-brand-text-muted">گزینه ۲</span>
+            </div>
+            <div class="h-32 rounded-lg bg-brand-bg border border-brand-border flex items-center justify-center">
+              <svg width="72" height="72" viewBox="0 0 36 36" fill="none" aria-label="ایده ۲: منشور دوگانه">
+                <polygon points="7,8 22,8 17,17 2,17" fill="#F2F4EF"></polygon>
+                <polygon points="19,19 34,19 29,28 14,28" fill="#B8E45A"></polygon>
+                <rect x="15" y="16.5" width="6" height="3" rx="1.5" fill="#111416"></rect>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h2 class="font-title text-title-md text-brand-text">منشور جابه‌جایی سریع</h2>
+              <p class="text-body-sm text-brand-text-muted">دو سطح موازی با شکاف مورب که سرعت تبدیل آنی و انتقال ارزش بین دو دارایی را منتقل می‌کند.</p>
+            </div>
+          </article>
+
+          <!-- Concept 3 -->
+          <article class="bg-brand-surface border border-brand-border rounded-xl p-gutter-lg flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-brand-text-muted" dir="ltr">CONCEPT 03</span>
+              <span class="font-label text-label-sm px-2 py-0.5 rounded-full bg-brand-elevated text-brand-text-muted">گزینه ۳</span>
+            </div>
+            <div class="h-32 rounded-lg bg-brand-bg border border-brand-border flex items-center justify-center">
+              <svg width="72" height="72" viewBox="0 0 36 36" fill="none" aria-label="ایده ۳: پل تعادل">
+                <path d="M6 27V11C6 8.79086 7.79086 7 10 7H20V12H11V27H6Z" fill="#F2F4EF"></path>
+                <path d="M30 9V25C30 27.2091 28.2091 29 26 29H16V24H25V9H30Z" fill="#B8E45A"></path>
+                <circle cx="18" cy="18" r="3.5" fill="#B8E45A"></circle>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h2 class="font-title text-title-md text-brand-text">زیرساخت دوگانه و هسته</h2>
+              <p class="text-body-sm text-brand-text-muted">دو زاویه متقارن پیرامون یک گره مرکزی؛ تمرکز بر پایداری زیرساخت و تسویه دقیق.</p>
+            </div>
+          </article>
+
+          <!-- Concept 4 -->
+          <article class="bg-brand-surface border border-brand-border rounded-xl p-gutter-lg flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-brand-text-muted" dir="ltr">CONCEPT 04</span>
+              <span class="font-label text-label-sm px-2 py-0.5 rounded-full bg-brand-elevated text-brand-text-muted">گزینه ۴</span>
+            </div>
+            <div class="h-32 rounded-lg bg-brand-bg border border-brand-border flex items-center justify-center">
+              <svg width="72" height="72" viewBox="0 0 36 36" fill="none" aria-label="ایده ۴: نوار پیوسته">
+                <path d="M8 12L15 6H28L21 12H13V24H23L28 19V25L22 30H8V12Z" fill="#F2F4EF"></path>
+                <path d="M21 12H28V19L23 24H17L21 19V12Z" fill="#B8E45A"></path>
+              </svg>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h2 class="font-title text-title-md text-brand-text">نوار پیوسته موبیوس</h2>
+              <p class="text-body-sm text-brand-text-muted">یک نوار هندسی با شکست‌های ۴۵ درجه که چرخه مداوم نقدینگی و اتصال شبکه را نمایش می‌دهد.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. Recommended Logo Variations (All 5 Required Variations) -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-end justify-between border-b border-brand-border pb-3">
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-mono-sm text-brand-lime uppercase" dir="ltr">02 / RECOMMENDED SYSTEM VARIATIONS</span>
+            <h2 class="font-headline text-headline-md text-brand-text">نسخه‌های استاندارد لوگوی منتخب (Concept 01 + wordmark: biterno)</h2>
+          </div>
+          <span class="text-body-sm text-brand-text-muted">حروف کوچک <span class="font-mono text-brand-text" dir="ltr">biterno</span> با فاصله‌گذاری سفارشی و خوانایی در ابعاد کوچک</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-gutter-md">
+          <!-- 1. Primary Horizontal Lockup -->
+          <div class="lg:col-span-2 bg-brand-surface border border-brand-border rounded-xl p-gutter-lg flex flex-col justify-between gap-4">
+            <span class="font-label text-label-sm text-brand-text-muted">۱. قفل افقی اصلی (Primary Horizontal)</span>
+            <div class="h-28 rounded-lg bg-brand-bg border border-brand-border flex items-center justify-center" dir="ltr">
+              <div class="flex items-center gap-3.5">
+                <svg width="42" height="42" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <path d="M5 14C5 9.58172 8.58172 6 13 6H25L20 12.5H13.5C12.1193 12.5 11 13.6193 11 15V18H21.5L16.5 24.5H5V14Z" fill="#B8E45A"></path>
+                  <path d="M31 22C31 26.4183 27.4183 30 23 30H11L16 23.5H22.5C23.8807 23.5 25 22.3807 25 21V18H14.5L19.5 11.5H31V22Z" fill="#F2F4EF"></path>
+                </svg>
+                <span class="font-mono text-headline-lg font-extrabold tracking-tight text-brand-text lowercase">biterno</span>
+              </div>
+            </div>
+            <span class="text-body-sm text-brand-text-muted">استفاده اصلی در هدر صفحه فرود و معرفی برند</span>
+          </div>
+
+          <!-- 2. Standalone Symbol -->
+          <div class="bg-brand-surface border border-brand-border rounded-xl p-gutter-lg flex flex-col justify-between gap-4">
+            <span class="font-label text-label-sm text-brand-text-muted">۲. نماد مستقل</span>
+            <div class="h-28 rounded-lg bg-brand-bg border border-brand-border flex items-center justify-center">
+              <svg width="48" height="48" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <path d="M5 14C5 9.58172 8.58172 6 13 6H25L20 12.5H13.5C12.1193 12.5 11 13.6193 11 15V18H21.5L16.5 24.5H5V14Z" fill="#B8E45A"></path>
+                <path d="M31 22C31 26.4183 27.4183 30 23 30H11L16 23.5H22.5C23.8807 23.5 25 22.3807 25 21V18H14.5L19.5 11.5H31V22Z" fill="#F2F4EF"></path>
+              </svg>
+            </div>
+            <span class="text-body-sm text-brand-text-muted">پروفایل و واترمارک</span>
+          </div>
+
+          <!-- 3. Monochrome Dark (on Light) -->
+          <div class="bg-brand-surface border border-brand-border rounded-xl p-gutter-lg flex flex-col justify-between gap-4">
+            <span class="font-label text-label-sm text-brand-text-muted">۳. تک‌رنگ تیره</span>
+            <div class="h-28 rounded-lg bg-brand-light-bg border border-brand-border flex items-center justify-center" dir="ltr">
+              <div class="flex items-center gap-2">
+                <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <path d="M5 14C5 9.58172 8.58172 6 13 6H25L20 12.5H13.5C12.1193 12.5 11 13.6193 11 15V18H21.5L16.5 24.5H5V14Z" fill="#111416"></path>
+                  <path d="M31 22C31 26.4183 27.4183 30 23 30H11L16 23.5H22.5C23.8807 23.5 25 22.3807 25 21V18H14.5L19.5 11.5H31V22Z" fill="#111416" fill-opacity="0.55"></path>
+                </svg>
+                <span class="font-mono text-title-md font-extrabold tracking-tight text-brand-light-text lowercase">biterno</span>
+              </div>
+            </div>
+            <span class="text-body-sm text-brand-text-muted">روی پس‌زمینه روشن</span>
+          </div>
+
+          <!-- 4. Monochrome Light & 5. Favicon -->
+          <div class="bg-brand-surface border border-brand-border rounded-xl p-gutter-lg flex flex-col justify-between gap-4">
+            <span class="font-label text-label-sm text-brand-text-muted">۴ و ۵. تک‌رنگ روشن + آیکون</span>
+            <div class="h-28 rounded-lg bg-brand-bg border border-brand-border flex items-center justify-around px-2">
+              <!-- Mono Light -->
+              <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-label="تک‌رنگ روشن">
+                <path d="M5 14C5 9.58172 8.58172 6 13 6H25L20 12.5H13.5C12.1193 12.5 11 13.6193 11 15V18H21.5L16.5 24.5H5V14Z" fill="#F2F4EF"></path>
+                <path d="M31 22C31 26.4183 27.4183 30 23 30H11L16 23.5H22.5C23.8807 23.5 25 22.3807 25 21V18H14.5L19.5 11.5H31V22Z" fill="#A0AAA3"></path>
+              </svg>
+              <!-- Favicon 32px & 16px -->
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-brand-elevated border border-brand-border flex items-center justify-center">
+                  <svg width="20" height="20" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <path d="M5 14C5 9.58172 8.58172 6 13 6H25L20 12.5H13.5C12.1193 12.5 11 13.6193 11 15V18H21.5L16.5 24.5H5V14Z" fill="#B8E45A"></path>
+                    <path d="M31 22C31 26.4183 27.4183 30 23 30H11L16 23.5H22.5C23.8807 23.5 25 22.3807 25 21V18H14.5L19.5 11.5H31V22Z" fill="#F2F4EF"></path>
+                  </svg>
+                </div>
+                <div class="w-5 h-5 rounded bg-brand-elevated border border-brand-border flex items-center justify-center">
+                  <svg width="13" height="13" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <path d="M5 14C5 9.58172 8.58172 6 13 6H25L20 12.5H13.5C12.1193 12.5 11 13.6193 11 15V18H21.5L16.5 24.5H5V14Z" fill="#B8E45A"></path>
+                    <path d="M31 22C31 26.4183 27.4183 30 23 30H11L16 23.5H22.5C23.8807 23.5 25 22.3807 25 21V18H14.5L19.5 11.5H31V22Z" fill="#F2F4EF"></path>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <span class="text-body-sm text-brand-text-muted">خوانا در ۱۶px و ۳۲px</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Refined Brand Color Palette & Typography Reference -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+        <!-- Color Palette (7 cols) -->
+        <div class="lg:col-span-7 bg-brand-surface border border-brand-border rounded-xl p-gutter-lg flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-sm text-brand-text">پالت رنگی مصوب (Dark Charcoal + Selective Lime)</h2>
+            <span class="font-mono text-mono-sm text-brand-lime" dir="ltr">03 / PALETTE</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div class="bg-brand-bg border border-brand-border rounded-lg p-3 flex items-center gap-3">
+              <span class="w-9 h-9 rounded-md bg-brand-bg border border-brand-border shrink-0"></span>
+              <div class="flex flex-col"><span class="font-label text-label-sm text-brand-text">پس‌زمینه اصلی</span><span class="font-mono text-mono-sm text-brand-text-muted" dir="ltr">#111416</span></div>
+            </div>
+            <div class="bg-brand-bg border border-brand-border rounded-lg p-3 flex items-center gap-3">
+              <span class="w-9 h-9 rounded-md bg-brand-surface border border-brand-border shrink-0"></span>
+              <div class="flex flex-col"><span class="font-label text-label-sm text-brand-text">سطح ثانویه</span><span class="font-mono text-mono-sm text-brand-text-muted" dir="ltr">#1B2123</span></div>
+            </div>
+            <div class="bg-brand-bg border border-brand-border rounded-lg p-3 flex items-center gap-3">
+              <span class="w-9 h-9 rounded-md bg-brand-elevated border border-brand-border shrink-0"></span>
+              <div class="flex flex-col"><span class="font-label text-label-sm text-brand-text">سطح برجسته</span><span class="font-mono text-mono-sm text-brand-text-muted" dir="ltr">#252D2F</span></div>
+            </div>
+            <div class="bg-brand-bg border border-brand-border rounded-lg p-3 flex items-center gap-3">
+              <span class="w-9 h-9 rounded-md bg-brand-lime shrink-0"></span>
+              <div class="flex flex-col"><span class="font-label text-label-sm text-brand-text">اکسنت برند (Lime)</span><span class="font-mono text-mono-sm text-brand-lime" dir="ltr">#B8E45A</span></div>
+            </div>
+            <div class="bg-brand-bg border border-brand-border rounded-lg p-3 flex items-center gap-3">
+              <span class="w-9 h-9 rounded-md bg-brand-soft-light shrink-0"></span>
+              <div class="flex flex-col"><span class="font-label text-label-sm text-brand-text">روشن ملایم</span><span class="font-mono text-mono-sm text-brand-text-muted" dir="ltr">#E7EDE1</span></div>
+            </div>
+            <div class="bg-brand-bg border border-brand-border rounded-lg p-3 flex items-center gap-3">
+              <span class="w-9 h-9 rounded-md bg-brand-light-bg shrink-0"></span>
+              <div class="flex flex-col"><span class="font-label text-label-sm text-brand-text">پس‌زمینه روشن</span><span class="font-mono text-mono-sm text-brand-text-muted" dir="ltr">#F7F8F4</span></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-3 pt-2 border-t border-brand-border">
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-brand-success"></span><span class="text-body-sm text-brand-text-muted">موفق: <span class="font-mono text-brand-text" dir="ltr">#35B879</span></span></div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-brand-danger"></span><span class="text-body-sm text-brand-text-muted">خطا: <span class="font-mono text-brand-text" dir="ltr">#F06D67</span></span></div>
+            <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-brand-warning"></span><span class="text-body-sm text-brand-text-muted">هشدار: <span class="font-mono text-brand-text" dir="ltr">#E8B85C</span></span></div>
+          </div>
+        </div>
+
+        <!-- Typography Direction (5 cols) -->
+        <div class="lg:col-span-5 bg-brand-light-bg text-brand-light-text rounded-xl p-gutter-lg flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-sm text-brand-light-text">سلسله‌مراتب تایپوگرافی</h2>
+            <span class="font-mono text-mono-sm text-brand-light-muted" dir="ltr">Estedad + Inter</span>
+          </div>
+          <div class="flex flex-col gap-3">
+            <div class="border-b border-brand-soft-light pb-2">
+              <span class="font-mono text-mono-sm text-brand-light-muted" dir="ltr">Hero Display / 44px Bold</span>
+              <div class="font-display text-headline-md text-brand-light-text">تبدیل فوری و شفاف دارایی‌های دیجیتال</div>
+            </div>
+            <div class="border-b border-brand-soft-light pb-2">
+              <span class="font-mono text-mono-sm text-brand-light-muted" dir="ltr">Section Heading / 24px Bold</span>
+              <div class="font-headline text-title-md text-brand-light-text">زیرساخت مدرن صرافی رمزارز و فیات</div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-brand-light-muted">ارقام مالی هم‌تراز</span>
+              <span class="font-mono text-headline-sm font-bold text-brand-light-text tabular-nums" dir="ltr">1,250.00 USDT</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>
