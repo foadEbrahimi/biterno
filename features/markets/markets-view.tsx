@@ -2,8 +2,11 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
+import { motion } from 'motion/react';
 import { Search } from 'lucide-react';
+import { AssetIcon } from '@/components/ui/asset-icon';
 import { Badge } from '@/components/ui/badge';
+import { D3Sparkline } from '@/components/ui/d3-sparkline';
 import { Input } from '@/components/ui/input';
 import { EmptyState } from '@/components/ui/state-views';
 import { Tabs, type TabOption } from '@/components/ui/tabs';
@@ -18,7 +21,6 @@ import {
 import { formatDecimalDisplay } from '@/lib/finance/decimal';
 import type { Dictionary } from '@/messages';
 import type { AssetCategory, Currency, Locale } from '@/types/domain';
-import { D3Sparkline } from '@/components/ui/d3-sparkline';
 
 interface MarketsViewProps {
   locale: Locale;
@@ -105,19 +107,31 @@ export function MarketsView({ locale, dict, initialMarkets }: MarketsViewProps) 
         </div>
       </div>
 
-      {/* Results */}
+      {/* Results with smooth tab-switch animation */}
       {filtered.length === 0 ? (
-        <EmptyState
-          title={dict.markets.emptyTitle}
-          description={dict.markets.emptyDesc}
-          actionLabel={dict.markets.resetFilters}
-          onAction={() => {
-            setCategory('all');
-            setQuery('');
-          }}
-        />
+        <motion.div
+          key={`empty-${category}`}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <EmptyState
+            title={dict.markets.emptyTitle}
+            description={dict.markets.emptyDesc}
+            actionLabel={dict.markets.resetFilters}
+            onAction={() => {
+              setCategory('all');
+              setQuery('');
+            }}
+          />
+        </motion.div>
       ) : (
-        <>
+        <motion.div
+          key={category}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+        >
           {/* Desktop & Tablet Table */}
           <div className="hidden md:block overflow-hidden rounded-xl border border-brand-border bg-brand-surface shadow-sm">
             <Table>
@@ -133,17 +147,24 @@ export function MarketsView({ locale, dict, initialMarkets }: MarketsViewProps) 
                 </tr>
               </TableHeader>
               <TableBody>
-                {filtered.map((c) => {
+                {filtered.map((c, idx) => {
                   const isPos = c.change24h.startsWith('+');
                   const isNeg = c.change24h.startsWith('-');
-                  const strokeColor = isPos ? '#35B879' : isNeg ? '#F06D67' : '#A0AAA3';
                   return (
-                    <TableRow key={c.code}>
+                    <motion.tr
+                      key={`${category}-${c.code}`}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: 0.2,
+                        delay: Math.min(idx * 0.025, 0.15),
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
+                      className="border-b border-brand-border/60 transition-colors hover:bg-brand-elevated/40 last:border-b-0"
+                    >
                       <TableCell>
                         <div className="flex items-center gap-3">
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-brand-border bg-brand-elevated font-mono text-xs font-semibold text-brand-text">
-                            {c.code}
-                          </span>
+                          <AssetIcon code={c.code} size="md" />
                           <div>
                             <div className="text-sm font-semibold text-brand-text">
                               {locale === 'fa' ? c.nameFa : c.nameEn}
@@ -195,7 +216,7 @@ export function MarketsView({ locale, dict, initialMarkets }: MarketsViewProps) 
                           </Link>
                         </div>
                       </TableCell>
-                    </TableRow>
+                    </motion.tr>
                   );
                 })}
               </TableBody>
@@ -204,25 +225,30 @@ export function MarketsView({ locale, dict, initialMarkets }: MarketsViewProps) 
 
           {/* Mobile Stacked Cards */}
           <div className="flex flex-col gap-3 md:hidden">
-            {filtered.map((c) => {
+            {filtered.map((c, idx) => {
               const isPos = c.change24h.startsWith('+');
               const isNeg = c.change24h.startsWith('-');
               return (
-                <div
-                  key={c.code}
+                <motion.div
+                  key={`${category}-m-${c.code}`}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.2,
+                    delay: Math.min(idx * 0.03, 0.15),
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
                   className="flex flex-col gap-3 rounded-xl border border-brand-border bg-brand-surface p-4"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-elevated font-mono text-xs font-bold text-brand-text">
-                        {c.code}
-                      </span>
+                      <AssetIcon code={c.code} size="md" />
                       <div>
                         <div className="text-sm font-semibold text-brand-text">
                           {locale === 'fa' ? c.nameFa : c.nameEn}
                         </div>
                         <div className="font-mono text-xs text-brand-text-muted">
-                          {c.regionEn}
+                          {c.code} • {c.regionEn}
                         </div>
                       </div>
                     </div>
@@ -262,11 +288,11 @@ export function MarketsView({ locale, dict, initialMarkets }: MarketsViewProps) 
                       {dict.markets.convertAction}
                     </Link>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>
-        </>
+        </motion.div>
       )}
     </div>
   );

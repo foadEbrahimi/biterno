@@ -1,0 +1,439 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بیترنو — صرافی مدرن دارایی‌های دیجیتال و فیات</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="357b48f3a55d5550===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        // Approved Biterno Brand Identity Tokens (Single Source of Truth)
+        'brand-bg': '#111416',
+        'brand-surface': '#1B2123',
+        'brand-elevated': '#252D2F',
+        'brand-lime': '#B8E45A',
+        'brand-on-lime': '#111416',
+        'brand-soft-light': '#E7EDE1',
+        'brand-light-bg': '#F7F8F4',
+        'brand-text': '#F2F4EF',
+        'brand-text-muted': '#A0AAA3',
+        'brand-border': '#343D3E',
+        'brand-light-text': '#111416',
+        'brand-light-muted': '#434E48',
+        'brand-success': '#35B879',
+        'brand-danger': '#F06D67',
+        'brand-warning': '#E8B85C',
+
+        // Semantic Alias Tokens (Unified across all existing Biterno screens)
+        'primary-navy': '#111416',
+        'on-primary-navy': '#F2F4EF',
+        'midnight-blue': '#1B2123',
+        'on-midnight-blue': '#F2F4EF',
+        'secondary-navy': '#252D2F',
+        'on-secondary-navy': '#F2F4EF',
+        'teal-accent': '#B8E45A',
+        'bright-teal': '#B8E45A',
+        'on-bright-teal': '#111416',
+        'teal-text': '#B8E45A',
+        'on-teal-text': '#111416',
+        'soft-mint': '#E7EDE1',
+        'on-soft-mint': '#111416',
+        'main-background': '#111416',
+        'card-background': '#1B2123',
+        'surface-subtle': '#252D2F',
+        'primary-text': '#F2F4EF',
+        'secondary-text': '#A0AAA3',
+        'muted-text': '#A0AAA3',
+        'border-subtle': '#343D3E',
+        'border-strong': '#343D3E',
+        'positive': '#35B879',
+        'positive-surface': '#132A21',
+        'on-positive-surface': '#35B879',
+        'negative': '#F06D67',
+        'negative-surface': '#2E1818',
+        'on-negative-surface': '#F06D67',
+        'warning-surface': '#2D2412',
+        'on-warning-surface': '#E8B85C',
+        'light-primary': '#111416',
+        'light-on-primary': '#F2F4EF',
+        'light-surface': '#F7F8F4',
+        'light-on-surface': '#111416',
+        'light-surface-container': '#E7EDE1',
+        'light-on-surface-container': '#111416',
+        'light-outline': '#343D3E',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '48px',
+        'section-lg': '64px',
+        'page-margin-desktop': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Estedad"', 'sans-serif'],
+        'headline': ['"Estedad"', 'sans-serif'],
+        'title': ['"Estedad"', 'sans-serif'],
+        'body': ['"Estedad"', 'sans-serif'],
+        'label': ['"Estedad"', 'sans-serif'],
+        'mono': ['"Inter"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '58px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-brand-bg text-brand-text font-body antialiased min-h-screen flex flex-col selection:bg-brand-lime selection:text-brand-on-lime">
+
+  <!-- Dark Premium RTL Header -->
+  <header class="bg-brand-bg border-b border-brand-border sticky top-0 z-40">
+    <div class="max-w-[1280px] mx-auto px-page-margin-desktop h-[76px] flex items-center justify-between gap-gutter-lg">
+      <!-- Primary Horizontal Lockup (Concept 1 Proposal) -->
+      <a href="../home-desktop/Homepage.html" class="flex items-center gap-3 shrink-0">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M5 14C5 9.58172 8.58172 6 13 6H25L20 12.5H13.5C12.1193 12.5 11 13.6193 11 15V18H21.5L16.5 24.5H5V14Z" fill="#B8E45A"></path>
+          <path d="M31 22C31 26.4183 27.4183 30 23 30H11L16 23.5H22.5C23.8807 23.5 25 22.3807 25 21V18H14.5L19.5 11.5H31V22Z" fill="#F2F4EF"></path>
+        </svg>
+        <div class="flex items-baseline gap-2">
+          <span class="font-title text-title-md text-brand-text">بیترنو</span>
+          <span class="font-mono text-mono-sm text-brand-text-muted lowercase" dir="ltr">biterno</span>
+        </div>
+      </a>
+
+      <!-- Primary Navigation -->
+      <nav aria-label="منوی اصلی" class="flex items-center gap-gutter-lg">
+        <a href="../home-desktop/Homepage.html" aria-current="page" class="font-label text-label-lg text-brand-lime py-6 border-b-2 border-brand-lime">خانه</a>
+        <a href="../rates-desktop/ExchangeRates.html" class="font-label text-label-lg text-brand-text-muted hover:text-brand-text py-6">بازار ارزها</a>
+        <a href="../converter-desktop/CurrencyConverter.html" class="font-label text-label-lg text-brand-text-muted hover:text-brand-text py-6">تبدیل فوری</a>
+        <a href="../download-desktop/AppDownload.html" class="font-label text-label-lg text-brand-text-muted hover:text-brand-text py-6">دانلود اپلیکیشن</a>
+        <a href="../brand-identity/BrandIdentity.html" class="font-label text-label-lg text-brand-text-muted hover:text-brand-text py-6">هویت برند</a>
+      </nav>
+
+      <!-- Account CTA -->
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="../login-desktop/AccountLogin.html" class="px-4 py-2 rounded-md bg-brand-surface border border-brand-border text-brand-text hover:border-brand-lime font-label text-label-md">ورود</a>
+        <a href="../dashboard-desktop/Dashboard.html" class="px-5 py-2 rounded-md bg-brand-lime text-brand-on-lime font-label text-label-lg">داشبورد کاربری</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- 1. Asymmetric Dark Hero with Custom Abstract Visual & Instant Exchange Anchor -->
+    <section class="relative bg-brand-bg border-b border-brand-border overflow-hidden py-section-lg">
+      <!-- Abstract Geometric Backdrop inspired by Concept 1 -->
+      <svg class="absolute left-0 top-0 h-full w-[520px] opacity-20 pointer-events-none" viewBox="0 0 520 620" fill="none" aria-hidden="true">
+        <path d="M80 120C80 75.8172 115.817 40 160 40H420L340 145H170C147.909 145 130 162.909 130 185V260H360L280 365H80V120Z" stroke="#B8E45A" stroke-width="1.5"></path>
+        <path d="M460 480C460 524.183 424.183 560 380 560H120L200 455H370C392.091 455 410 437.091 410 415V340H180L260 235H460V480Z" stroke="#343D3E" stroke-width="1.5"></path>
+      </svg>
+
+      <div class="max-w-[1280px] mx-auto px-page-margin-desktop grid grid-cols-12 gap-gutter-xl items-center relative z-10">
+        <!-- Editorial Hero Copy (7 cols) -->
+        <div class="col-span-7 flex flex-col gap-gutter-lg">
+          <div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-brand-surface border border-brand-border">
+            <span class="w-2 h-2 rounded-full bg-brand-lime" aria-hidden="true"></span>
+            <span class="font-label text-label-md text-brand-text-muted">تبدیل فوری رمزارز و فیات — پیش‌نمایش نمایشی</span>
+          </div>
+
+          <h1 class="font-display text-display-lg text-brand-text text-balance">
+            تبادل هوشمند دارایی‌های دیجیتال با <span class="text-brand-lime">دقت و شفافیت</span>
+          </h1>
+
+          <p class="text-body-lg text-brand-text-muted max-w-[540px] text-pretty">
+            بیترنو پلتفرم مدرن تبدیل فوری رمزارز و ارزهای فیات است؛ طراحی‌شده برای دسترسی سریع به نرخ‌ها، تبدیل مستقیم بدون پیچیدگی‌های دفتر سفارش، و ابزارهای خودکار هوشمند.
+          </p>
+
+          <div class="flex items-center gap-gutter-md pt-2">
+            <a href="../converter-desktop/CurrencyConverter.html" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-brand-lime text-brand-on-lime font-label text-label-lg">
+              <span>شروع تبدیل فوری</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            </a>
+            <a href="../rates-desktop/ExchangeRates.html" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-brand-surface border border-brand-border text-brand-text hover:border-brand-lime font-label text-label-lg">
+              <span>مشاهده بازار و نرخ‌ها</span>
+            </a>
+          </div>
+
+          <!-- Restrained Architectural Strip -->
+          <div class="grid grid-cols-3 gap-gutter-lg pt-gutter-lg border-t border-brand-border">
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-brand-text-muted">مدل مبادله</span>
+              <span class="font-title text-title-md text-brand-text">تبدیل فوری مستقیم</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-brand-text-muted">پوشش دارایی</span>
+              <span class="font-title text-title-md text-brand-text">رمزارز و فیات</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-brand-text-muted">وضعیت داده‌ها</span>
+              <span class="font-title text-title-md text-brand-lime">نمونه نمایشی (Demo)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instant Exchange Preview Anchor (5 cols) -->
+        <div class="col-span-5">
+          <div class="bg-brand-surface border border-brand-border rounded-xl p-gutter-lg flex flex-col gap-gutter-md shadow-2xl">
+            <div class="flex items-center justify-between pb-3 border-b border-brand-border">
+              <div class="flex flex-col">
+                <h2 class="font-title text-title-md text-brand-text">پیش‌نمایش تبدیل فوری</h2>
+                <span class="text-body-sm text-brand-text-muted">نرخ نمایشی جهت بررسی رابط کاربری</span>
+              </div>
+              <span class="font-mono text-mono-sm px-2.5 py-1 rounded bg-brand-elevated text-brand-lime tabular-nums">DEMO</span>
+            </div>
+
+            <!-- Source -->
+            <div class="bg-brand-elevated border border-brand-border rounded-lg p-4 flex items-center justify-between">
+              <div class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-brand-text-muted">پرداخت می‌کنید (نمونه)</span>
+                <span class="font-mono text-headline-md font-bold text-brand-text tabular-nums" dir="ltr">1,000.00</span>
+              </div>
+              <span class="px-3.5 py-2 rounded-md bg-brand-bg border border-brand-border font-mono text-mono-md text-brand-text">USDT (نمونه)</span>
+            </div>
+
+            <div class="flex justify-center -my-2 z-10">
+              <span class="w-9 h-9 rounded-full bg-brand-bg border border-brand-border text-brand-lime flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_vert</span>
+              </span>
+            </div>
+
+            <!-- Destination -->
+            <div class="bg-brand-elevated border border-brand-border rounded-lg p-4 flex items-center justify-between">
+              <div class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-brand-text-muted">دریافت می‌کنید (تخمینی دمو)</span>
+                <span class="font-mono text-headline-md font-bold text-brand-lime tabular-nums" dir="ltr">62,500,000</span>
+              </div>
+              <span class="px-3.5 py-2 rounded-md bg-brand-bg border border-brand-border font-label text-label-md text-brand-text">تومان (IRR)</span>
+            </div>
+
+            <div class="flex items-center justify-between text-body-sm text-brand-text-muted px-1">
+              <span>کارمزد و جزئیات نهایی</span>
+              <span class="text-brand-text">قابل مشاهده پیش از تأیید</span>
+            </div>
+
+            <a href="../converter-desktop/CurrencyConverter.html" class="w-full py-3 rounded-md bg-brand-lime text-brand-on-lime font-label text-label-lg text-center">بررسی پیش‌نمایش تبدیل</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Light Contrast Section (#F7F8F4): Editorial Statement + Live Illustrative Market Strip -->
+    <section class="bg-brand-light-bg text-brand-light-text py-section-lg border-b border-brand-soft-light">
+      <div class="max-w-[1280px] mx-auto px-page-margin-desktop grid grid-cols-12 gap-gutter-xl items-start">
+        <!-- Editorial Intro (4 cols) -->
+        <div class="col-span-4 flex flex-col gap-4 sticky top-24">
+          <span class="font-mono text-mono-sm text-brand-light-muted uppercase" dir="ltr">01 / MARKET OVERVIEW (DEMO)</span>
+          <h2 class="font-headline text-headline-lg text-brand-light-text text-balance">
+            رصد شفاف دارایی‌های دیجیتال و فیات در یک نگاه
+          </h2>
+          <p class="text-body-md text-brand-light-muted text-pretty">
+            بدون شلوغی نمودارهای پیچیده معاملاتی. نرخ‌های مرجع، تغییرات روزانه و ورود مستقیم به تبدیل فوری در ساختاری خوانا و دقیق.
+          </p>
+          <a href="../rates-desktop/ExchangeRates.html" class="inline-flex items-center gap-2 font-label text-label-lg text-brand-light-text border-b border-brand-light-text self-start pb-1 pt-2">
+            <span>مشاهده فهرست کامل بازار</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          </a>
+        </div>
+
+        <!-- Asymmetric Table Showcase (8 cols) -->
+        <div class="col-span-8 bg-card-background border border-brand-soft-light rounded-xl overflow-hidden shadow-sm">
+          <div class="px-6 py-4 bg-brand-soft-light flex items-center justify-between">
+            <span class="font-title text-title-md text-brand-light-text">نرخ‌های منتخب بازار (داده‌های نمایشی)</span>
+            <span class="font-mono text-mono-sm text-brand-light-muted">واحد نمایشی: تومان</span>
+          </div>
+          <table class="w-full text-right border-collapse">
+            <thead>
+              <tr class="border-b border-brand-soft-light text-brand-light-muted text-label-md">
+                <th class="py-3.5 px-6 font-medium">دارایی (نمونه)</th>
+                <th class="py-3.5 px-4 font-medium">قیمت نمایشی</th>
+                <th class="py-3.5 px-4 font-medium">تغییر ۲۴ ساعته</th>
+                <th class="py-3.5 px-6 text-left font-medium">اقدام</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-brand-soft-light">
+              <tr>
+                <td class="py-4 px-6"><div class="font-label text-label-lg text-brand-light-text">بیت‌کوین <span class="font-mono text-mono-sm text-brand-light-muted">BTC</span></div></td>
+                <td class="py-4 px-4 font-mono text-mono-md tabular-nums text-brand-light-text">5,980,000,000</td>
+                <td class="py-4 px-4 font-mono text-mono-sm tabular-nums text-on-positive-surface">+2.40%</td>
+                <td class="py-4 px-6 text-left"><a href="../currency-detail-desktop/CurrencyDetails.html" class="font-label text-label-md text-brand-light-text underline">جزئیات</a></td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6"><div class="font-label text-label-lg text-brand-light-text">اتریوم <span class="font-mono text-mono-sm text-brand-light-muted">ETH</span></div></td>
+                <td class="py-4 px-4 font-mono text-mono-md tabular-nums text-brand-light-text">212,400,000</td>
+                <td class="py-4 px-4 font-mono text-mono-sm tabular-nums text-on-negative-surface">-0.80%</td>
+                <td class="py-4 px-6 text-left"><a href="../currency-detail-desktop/CurrencyDetails.html" class="font-label text-label-md text-brand-light-text underline">جزئیات</a></td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6"><div class="font-label text-label-lg text-brand-light-text">تتر <span class="font-mono text-mono-sm text-brand-light-muted">USDT</span></div></td>
+                <td class="py-4 px-4 font-mono text-mono-md tabular-nums text-brand-light-text">62,500</td>
+                <td class="py-4 px-4 font-mono text-mono-sm tabular-nums text-brand-light-muted">0.00%</td>
+                <td class="py-4 px-6 text-left"><a href="../currency-detail-desktop/CurrencyDetails.html" class="font-label text-label-md text-brand-light-text underline">جزئیات</a></td>
+              </tr>
+              <tr>
+                <td class="py-4 px-6"><div class="font-label text-label-lg text-brand-light-text">دلار آمریکا <span class="font-mono text-mono-sm text-brand-light-muted">USD (فیات)</span></div></td>
+                <td class="py-4 px-4 font-mono text-mono-md tabular-nums text-brand-light-text">62,350</td>
+                <td class="py-4 px-4 font-mono text-mono-sm tabular-nums text-on-positive-surface">+0.30%</td>
+                <td class="py-4 px-6 text-left"><a href="../currency-detail-desktop/CurrencyDetails.html" class="font-label text-label-md text-brand-light-text underline">جزئیات</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Dark Layered Architecture Section (#1B2123): Instant Exchange + Advanced Services (Bots & Pools) -->
+    <section class="bg-brand-surface border-b border-brand-border py-section-lg">
+      <div class="max-w-[1280px] mx-auto px-page-margin-desktop flex flex-col gap-gutter-xl">
+        <div class="flex items-end justify-between">
+          <div class="flex flex-col gap-2">
+            <span class="font-mono text-mono-sm text-brand-lime uppercase" dir="ltr">02 / ECOSYSTEM &amp; SERVICES</span>
+            <h2 class="font-headline text-headline-lg text-brand-text">اکوسیستم یکپارچه تبدیل، ربات‌ها و استخر مشارکت</h2>
+          </div>
+          <span class="text-body-sm text-brand-text-muted">سرویس‌های پیشرفته قابل پیکربندی در پنل کاربری</span>
+        </div>
+
+        <div class="grid grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Instant Exchange Workflow (6 cols) -->
+          <article class="col-span-6 bg-brand-bg border border-brand-border rounded-xl p-gutter-xl flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-3">
+              <span class="font-mono text-mono-sm text-brand-lime" dir="ltr">INSTANT EXCHANGE</span>
+              <h3 class="font-headline text-headline-md text-brand-text">تبدیل مستقیم بدون دفتر سفارش</h3>
+              <p class="text-body-md text-brand-text-muted">
+                در بیترنو به جای درگیر شدن با دفتر سفارش، دارایی مبدأ و مقصد را انتخاب می‌کنید، پیش‌نمایش نرخ و جزئیات را می‌بینید و تبدیل را در سه مرحله شفاف تأیید می‌کنید.
+              </p>
+            </div>
+            <div class="grid grid-cols-3 gap-3 pt-4 border-t border-brand-border">
+              <div class="bg-brand-surface rounded-lg p-3"><span class="font-mono text-mono-sm text-brand-lime">۰۱</span><div class="font-label text-label-md text-brand-text mt-1">انتخاب دارایی</div></div>
+              <div class="bg-brand-surface rounded-lg p-3"><span class="font-mono text-mono-sm text-brand-lime">۰۲</span><div class="font-label text-label-md text-brand-text mt-1">بررسی نرخ دمو</div></div>
+              <div class="bg-brand-surface rounded-lg p-3"><span class="font-mono text-mono-sm text-brand-lime">۰۳</span><div class="font-label text-label-md text-brand-text mt-1">تأیید و ثبت</div></div>
+            </div>
+          </article>
+
+          <!-- Bots & Pools (6 cols) -->
+          <div class="col-span-6 flex flex-col gap-gutter-md">
+            <article class="flex-1 bg-brand-elevated border border-brand-border rounded-xl p-gutter-lg flex items-center justify-between gap-4">
+              <div class="flex flex-col gap-1.5">
+                <span class="font-mono text-mono-sm text-brand-lime" dir="ltr">TRADING BOTS (DEMO)</span>
+                <h3 class="font-title text-title-md text-brand-text">ربات‌های معاملاتی قابل تنظیم</h3>
+                <p class="text-body-sm text-brand-text-muted">تعریف الگوهای خودکار بر اساس تنظیمات کاربر؛ بدون تضمین سود یا وعده بازدهی ثابت.</p>
+              </div>
+              <a href="../dashboard-bots/BotsOverview.html" class="px-4 py-2 rounded-md bg-brand-bg border border-brand-border text-brand-text font-label text-label-sm shrink-0">پیش‌نمایش</a>
+            </article>
+
+            <article class="flex-1 bg-brand-elevated border border-brand-border rounded-xl p-gutter-lg flex items-center justify-between gap-4">
+              <div class="flex flex-col gap-1.5">
+                <span class="font-mono text-mono-sm text-brand-lime" dir="ltr">PARTICIPATION POOLS (DEMO)</span>
+                <h3 class="font-title text-title-md text-brand-text">استخرهای مشارکت</h3>
+                <p class="text-body-sm text-brand-text-muted">مدیریت مشارکت در استخرها با جزئیات شفاف و شرایط قابل پیکربندی پس از راه‌اندازی.</p>
+              </div>
+              <a href="../dashboard-pools/PoolOverview.html" class="px-4 py-2 rounded-md bg-brand-bg border border-brand-border text-brand-text font-label text-label-sm shrink-0">پیش‌نمایش</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. App Download Promotion (#111416 + Soft Light Accent) -->
+    <section class="bg-brand-bg py-section-lg border-b border-brand-border">
+      <div class="max-w-[1280px] mx-auto px-page-margin-desktop bg-brand-surface border border-brand-border rounded-xl p-gutter-xl grid grid-cols-12 gap-gutter-xl items-center">
+        <div class="col-span-7 flex flex-col gap-4">
+          <span class="font-mono text-mono-sm text-brand-lime" dir="ltr">MOBILE APPLICATION</span>
+          <h2 class="font-headline text-headline-lg text-brand-text">اپلیکیشن موبایل بیترنو، همیشه در دسترس</h2>
+          <p class="text-body-md text-brand-text-muted max-w-prose">
+            پیگیری نرخ‌های نمایشی، تبدیل فوری دارایی‌ها و مدیریت کیف پول در رابطی بومی، سریع و سازگار با زبان فارسی.
+          </p>
+          <div class="flex items-center gap-3 pt-2">
+            <a href="../download-desktop/AppDownload.html" class="px-6 py-3 rounded-md bg-brand-lime text-brand-on-lime font-label text-label-lg">دانلود اپلیکیشن</a>
+            <a href="../dashboard-mobile/DashboardMobile.html" class="px-6 py-3 rounded-md bg-brand-bg border border-brand-border text-brand-text font-label text-label-lg">پیش‌نمایش نسخه موبایل</a>
+          </div>
+        </div>
+        <div class="col-span-5 flex justify-center">
+          <div class="w-[240px] bg-brand-bg border-2 border-brand-border rounded-3xl p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-label-lg text-brand-text">بیترنو</span>
+              <span class="font-mono text-mono-sm text-brand-lime">DEMO</span>
+            </div>
+            <div class="bg-brand-surface border border-brand-border rounded-xl p-3 flex flex-col gap-1">
+              <span class="text-label-sm text-brand-text-muted">ارزش کل (نمایشی)</span>
+              <span class="font-mono text-title-md font-bold text-brand-text tabular-nums">128,450,000 ت</span>
+            </div>
+            <div class="bg-brand-lime text-brand-on-lime rounded-lg py-2 text-center font-label text-label-sm">تبدیل فوری</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Brand Footer -->
+  <footer class="bg-brand-bg border-t border-brand-border py-section-md">
+    <div class="max-w-[1280px] mx-auto px-page-margin-desktop flex flex-col md:flex-row items-center justify-between gap-4 text-body-sm text-brand-text-muted">
+      <div class="flex items-center gap-3">
+        <svg width="24" height="24" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M5 14C5 9.58172 8.58172 6 13 6H25L20 12.5H13.5C12.1193 12.5 11 13.6193 11 15V18H21.5L16.5 24.5H5V14Z" fill="#B8E45A"></path>
+          <path d="M31 22C31 26.4183 27.4183 30 23 30H11L16 23.5H22.5C23.8807 23.5 25 22.3807 25 21V18H14.5L19.5 11.5H31V22Z" fill="#F2F4EF"></path>
+        </svg>
+        <span class="font-mono text-mono-sm text-brand-text lowercase" dir="ltr">biterno</span>
+        <span>— تمامی نرخ‌ها و اطلاعات نمایشی هستند.</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="../rates-desktop/ExchangeRates.html" class="hover:text-brand-text">بازار ارزها</a>
+        <a href="../converter-desktop/CurrencyConverter.html" class="hover:text-brand-text">تبدیل فوری</a>
+        <a href="../brand-identity/BrandIdentity.html" class="hover:text-brand-lime">هویت بصری</a>
+        <a href="../login-desktop/AccountLogin.html" class="hover:text-brand-text">ورود</a>
+      </div>
+    </div>
+  </footer>
+
+
+</body></html>

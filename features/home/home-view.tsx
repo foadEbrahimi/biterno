@@ -4,6 +4,7 @@ import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, ArrowUpDown } from 'lucide-react';
+import { AssetIcon } from '@/components/ui/asset-icon';
 import { calculateExchangeQuote, formatDecimalDisplay } from '@/lib/finance/decimal';
 import type { Dictionary } from '@/messages';
 import type { Currency, CurrencyCode, Locale } from '@/types/domain';
@@ -309,14 +310,17 @@ export function HomeView({ locale, dict, currencies }: HomeViewProps) {
                     return (
                       <tr key={item.code} className="hover:bg-brand-light-bg/70 transition-colors">
                         <td className="px-5 py-4">
-                          <div className="flex items-center gap-2 text-sm font-semibold text-brand-light-text">
-                            <span>{locale === 'fa' ? item.nameFa : item.nameEn}</span>
-                            <span className="font-mono text-xs font-normal text-brand-light-muted">
-                              {item.code}
-                              {item.category === 'fiat'
-                                ? ` (${dict.home.marketSection.fiatSuffix})`
-                                : ''}
-                            </span>
+                          <div className="flex items-center gap-3 text-sm font-semibold text-brand-light-text">
+                            <AssetIcon code={item.code} size="sm" surface="light" />
+                            <div className="flex items-center gap-2">
+                              <span>{locale === 'fa' ? item.nameFa : item.nameEn}</span>
+                              <span className="font-mono text-xs font-normal text-brand-light-muted">
+                                {item.code}
+                                {item.category === 'fiat'
+                                  ? ` (${dict.home.marketSection.fiatSuffix})`
+                                  : ''}
+                              </span>
+                            </div>
                           </div>
                         </td>
                         <td className="px-4 py-4 font-mono text-sm font-semibold text-brand-light-text tabular-nums">

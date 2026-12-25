@@ -57,12 +57,12 @@
   --color-light-outline: #343D3E;
 
   /* Typography */
-  --font-display: "Estedad", "Vazirmatn", system-ui, sans-serif;
-  --font-headline: "Estedad", "Vazirmatn", system-ui, sans-serif;
-  --font-title: "Estedad", "Vazirmatn", system-ui, sans-serif;
-  --font-body: "Estedad", "Vazirmatn", system-ui, sans-serif;
-  --font-label: "Estedad", "Vazirmatn", system-ui, sans-serif;
-  --font-mono: "Inter", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "IBM Plex Sans Arabic", "Plus Jakarta Sans", "Vazirmatn", system-ui, sans-serif;
+  --font-headline: "IBM Plex Sans Arabic", "Plus Jakarta Sans", "Vazirmatn", system-ui, sans-serif;
+  --font-title: "IBM Plex Sans Arabic", "Plus Jakarta Sans", "Vazirmatn", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Plus Jakarta Sans", "Vazirmatn", system-ui, sans-serif;
+  --font-label: "IBM Plex Sans Arabic", "Plus Jakarta Sans", "Vazirmatn", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
   /* Spacing */
   --spacing-gutter-xs: 4px;

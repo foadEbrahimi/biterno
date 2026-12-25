@@ -2,7 +2,9 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { motion } from 'motion/react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { AssetIcon } from '@/components/ui/asset-icon';
 import { Badge } from '@/components/ui/badge';
 import { DemoNoticeBanner } from '@/components/ui/state-views';
 import { Tabs, type TabOption } from '@/components/ui/tabs';
@@ -54,9 +56,7 @@ export function CurrencyDetailView({
       {/* Header KPI Strip */}
       <div className="grid grid-cols-1 gap-6 rounded-2xl border border-brand-border bg-brand-surface p-6 lg:grid-cols-12">
         <div className="flex items-center gap-4 lg:col-span-5">
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-brand-border bg-brand-elevated font-mono text-lg font-bold text-brand-lime">
-            {currency.symbol}
-          </div>
+          <AssetIcon code={currency.code} size="lg" />
           <div className="flex flex-col gap-1">
             <div className="flex items-center gap-2">
               <h1 className="text-2xl font-bold text-brand-text">
@@ -128,7 +128,13 @@ export function CurrencyDetailView({
             />
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-brand-border bg-brand-bg p-4">
+          <motion.div
+            key={timeframe}
+            initial={{ opacity: 0.35, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="overflow-hidden rounded-xl border border-brand-border bg-brand-bg p-4"
+          >
             <svg
               viewBox="0 0 720 240"
               className="h-56 w-full"
@@ -159,7 +165,7 @@ export function CurrencyDetailView({
                 <span key={lbl}>{lbl}</span>
               ))}
             </div>
-          </div>
+          </motion.div>
 
           <div className="border-t border-brand-border pt-4">
             <h3 className="text-sm font-semibold text-brand-text">
@@ -206,12 +212,15 @@ export function CurrencyDetailView({
                   className="flex items-center justify-between py-3 hover:text-brand-lime transition-colors"
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className="rounded bg-brand-elevated px-2 py-1 font-mono text-xs font-semibold text-brand-text">
-                      {rel.code}
-                    </span>
-                    <span className="text-sm font-medium text-brand-text">
-                      {locale === 'fa' ? rel.nameFa : rel.nameEn}
-                    </span>
+                    <AssetIcon code={rel.code} size="sm" />
+                    <div className="flex flex-col">
+                      <span className="text-sm font-medium text-brand-text">
+                        {locale === 'fa' ? rel.nameFa : rel.nameEn}
+                      </span>
+                      <span className="font-mono text-[11px] text-brand-text-muted">
+                        {rel.code}
+                      </span>
+                    </div>
                   </div>
                   <span className="font-mono text-xs text-brand-text-muted tabular-nums">
                     {formatDecimalDisplay(rel.buyToman, 0)}

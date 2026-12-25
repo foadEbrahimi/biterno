@@ -95,27 +95,26 @@ export function BiternoLogo({
 
   const textColor =
     variant === 'mono-dark' ? 'text-brand-light-text' : 'text-brand-text';
-  const mutedColor =
-    variant === 'mono-dark' ? 'text-brand-light-muted' : 'text-brand-text-muted';
 
   return (
     <span className={cn('inline-flex items-center gap-2.5 shrink-0', className)}>
       <BiternoSymbol variant={variant} size={size} />
-      <span className="flex items-baseline gap-2">
-        {locale === 'fa' && showPersianTitle && (
-          <span className={cn('font-title text-[16px] font-semibold leading-none', textColor)}>
+      <span className="flex items-center">
+        {locale === 'fa' && showPersianTitle ? (
+          <span className={cn('font-title text-[17px] font-bold leading-none tracking-tight', textColor)}>
             بیترنو
           </span>
+        ) : (
+          <span
+            dir="ltr"
+            className={cn(
+              'font-mono text-[15px] font-bold tracking-tight lowercase leading-none',
+              textColor
+            )}
+          >
+            biterno
+          </span>
         )}
-        <span
-          dir="ltr"
-          className={cn(
-            'font-mono text-[14px] font-bold tracking-tight lowercase leading-none',
-            locale === 'fa' && showPersianTitle ? mutedColor : textColor
-          )}
-        >
-          biterno
-        </span>
       </span>
     </span>
   );

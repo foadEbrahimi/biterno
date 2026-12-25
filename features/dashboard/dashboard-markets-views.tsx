@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -23,6 +24,7 @@ import {
 import { Tabs, type TabOption } from '@/components/ui/tabs';
 import { ASSET_PRECISION, formatDecimalDisplay } from '@/lib/finance/decimal';
 import type { Dictionary } from '@/messages';
+import { AssetIcon } from '@/components/ui/asset-icon';
 import { D3Sparkline } from '@/components/ui/d3-sparkline';
 import type {
   AssetCategory,
@@ -169,14 +171,29 @@ export function DashboardMarketsView({
           }}
         />
       ) : (
-        <>
+        <motion.div
+          key={category}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+        >
           {/* Mobile Compact Asset Rows (code_66c7b6c2) */}
           <div className="divide-y divide-brand-border overflow-hidden rounded-2xl border border-brand-border bg-brand-surface md:hidden">
-            {filtered.map((item) => {
+            {filtered.map((item, idx) => {
               const positive = !item.change24h.startsWith('-');
               const isFav = favorites.includes(item.code);
               return (
-                <div key={item.code} className="flex items-center justify-between gap-2 p-3.5">
+                <motion.div
+                  key={item.code}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.18,
+                    delay: Math.min(idx * 0.025, 0.14),
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className="flex items-center justify-between gap-2 p-3.5"
+                >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <button
                       type="button"
@@ -205,13 +222,16 @@ export function DashboardMarketsView({
                     <button
                       type="button"
                       onClick={() => onSelectAsset(item.code)}
-                      className="flex flex-col min-w-0 text-start cursor-pointer"
+                      className="flex items-center gap-2.5 min-w-0 text-start cursor-pointer"
                     >
-                      <span className="truncate text-sm font-semibold text-brand-text">
-                        {locale === 'fa' ? item.nameFa : item.nameEn} ({item.code})
-                      </span>
-                      <span className="text-xs text-brand-text-muted">
-                        {dict.dashboard.mobileNav.demoBadge}
+                      <AssetIcon code={item.code} size="sm" />
+                      <span className="flex flex-col min-w-0">
+                        <span className="truncate text-sm font-semibold text-brand-text">
+                          {locale === 'fa' ? item.nameFa : item.nameEn}
+                        </span>
+                        <span className="font-mono text-[11px] text-brand-text-muted">
+                          {item.code}
+                        </span>
                       </span>
                     </button>
                   </div>
@@ -230,7 +250,7 @@ export function DashboardMarketsView({
                       {item.change24h}%
                     </span>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>
@@ -285,13 +305,16 @@ export function DashboardMarketsView({
                       <button
                         type="button"
                         onClick={() => onSelectAsset(item.code)}
-                        className="flex items-center gap-2.5 text-start hover:text-brand-lime cursor-pointer"
+                        className="flex items-center gap-3 text-start hover:text-brand-lime cursor-pointer"
                       >
-                        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-elevated font-mono text-xs font-bold text-brand-lime">
-                          {item.code}
-                        </span>
-                        <span className="font-semibold text-brand-text">
-                          {locale === 'fa' ? item.nameFa : item.nameEn}
+                        <AssetIcon code={item.code} size="sm" />
+                        <span className="flex flex-col">
+                          <span className="font-semibold text-brand-text">
+                            {locale === 'fa' ? item.nameFa : item.nameEn}
+                          </span>
+                          <span className="font-mono text-[11px] text-brand-text-muted">
+                            {item.code}
+                          </span>
                         </span>
                       </button>
                     </TableCell>
@@ -356,7 +379,7 @@ export function DashboardMarketsView({
             </TableBody>
           </Table>
           </div>
-        </>
+        </motion.div>
       )}
     </div>
   );
@@ -430,9 +453,7 @@ export function DashboardFavoritesView({
                     onClick={() => onSelectAsset(item.code)}
                     className="flex items-center gap-3 text-start hover:text-brand-lime cursor-pointer"
                   >
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-elevated font-mono text-xs font-bold text-brand-lime">
-                      {item.code}
-                    </span>
+                    <AssetIcon code={item.code} size="md" />
                     <div>
                       <div className="font-semibold text-brand-text">
                         {locale === 'fa' ? item.nameFa : item.nameEn}
@@ -552,10 +573,8 @@ function DashboardAssetDetailsView({
             <BackArrow className="h-4 w-4" />
             <span>{dict.dashboard.marketsSection.backToMarkets}</span>
           </Button>
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-lime font-mono text-sm font-bold text-brand-on-lime">
-              {currency.code}
-            </span>
+          <div className="flex items-center gap-3">
+            <AssetIcon code={currency.code} size="md" />
             <div>
               <h2 className="text-xl font-bold text-brand-text">
                 {locale === 'fa' ? currency.nameFa : currency.nameEn} ({currency.code})
@@ -610,7 +629,13 @@ function DashboardAssetDetailsView({
             <Tabs options={tfOptions} value={tf} onChange={setTf} />
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-brand-border bg-brand-bg p-4">
+          <motion.div
+            key={tf}
+            initial={{ opacity: 0.35, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="overflow-hidden rounded-xl border border-brand-border bg-brand-bg p-4"
+          >
             <svg viewBox="0 0 720 240" className="h-56 w-full" role="img" aria-label={currency.code}>
               <defs>
                 <linearGradient id={`asset-grad-${currency.code}`} x1="0" y1="0" x2="0" y2="1">
@@ -627,7 +652,7 @@ function DashboardAssetDetailsView({
                 strokeLinecap="round"
               />
             </svg>
-          </div>
+          </motion.div>
         </div>
 
         <div className="flex flex-col gap-5 lg:col-span-4">

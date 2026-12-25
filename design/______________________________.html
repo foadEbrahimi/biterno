@@ -1,0 +1,1136 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>داشبورد کاربری — بیترنو (Biterno)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="357b48f3a55d5550===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        // Approved Biterno Brand Identity Tokens (Single Source of Truth)
+        'brand-bg': '#111416',
+        'brand-surface': '#1B2123',
+        'brand-elevated': '#252D2F',
+        'brand-lime': '#B8E45A',
+        'brand-on-lime': '#111416',
+        'brand-soft-light': '#E7EDE1',
+        'brand-light-bg': '#F7F8F4',
+        'brand-text': '#F2F4EF',
+        'brand-text-muted': '#A0AAA3',
+        'brand-border': '#343D3E',
+        'brand-light-text': '#111416',
+        'brand-light-muted': '#434E48',
+        'brand-success': '#35B879',
+        'brand-danger': '#F06D67',
+        'brand-warning': '#E8B85C',
+
+        // Semantic Alias Tokens (Unified across all existing Biterno screens)
+        'primary-navy': '#111416',
+        'on-primary-navy': '#F2F4EF',
+        'midnight-blue': '#1B2123',
+        'on-midnight-blue': '#F2F4EF',
+        'secondary-navy': '#252D2F',
+        'on-secondary-navy': '#F2F4EF',
+        'teal-accent': '#B8E45A',
+        'bright-teal': '#B8E45A',
+        'on-bright-teal': '#111416',
+        'teal-text': '#B8E45A',
+        'on-teal-text': '#111416',
+        'soft-mint': '#E7EDE1',
+        'on-soft-mint': '#111416',
+        'main-background': '#111416',
+        'card-background': '#1B2123',
+        'surface-subtle': '#252D2F',
+        'primary-text': '#F2F4EF',
+        'secondary-text': '#A0AAA3',
+        'muted-text': '#A0AAA3',
+        'border-subtle': '#343D3E',
+        'border-strong': '#343D3E',
+        'positive': '#35B879',
+        'positive-surface': '#132A21',
+        'on-positive-surface': '#35B879',
+        'negative': '#F06D67',
+        'negative-surface': '#2E1818',
+        'on-negative-surface': '#F06D67',
+        'warning-surface': '#2D2412',
+        'on-warning-surface': '#E8B85C',
+        'light-primary': '#111416',
+        'light-on-primary': '#F2F4EF',
+        'light-surface': '#F7F8F4',
+        'light-on-surface': '#111416',
+        'light-surface-container': '#E7EDE1',
+        'light-on-surface-container': '#111416',
+        'light-outline': '#343D3E',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '48px',
+        'section-lg': '64px',
+        'page-margin-desktop': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Estedad"', 'sans-serif'],
+        'headline': ['"Estedad"', 'sans-serif'],
+        'title': ['"Estedad"', 'sans-serif'],
+        'body': ['"Estedad"', 'sans-serif'],
+        'label': ['"Estedad"', 'sans-serif'],
+        'mono': ['"Inter"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '58px', letterSpacing: '0px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap;
+      direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-main-background text-primary-text font-body antialiased selection:bg-soft-mint selection:text-on-soft-mint">
+
+  <div class="min-h-screen flex bg-main-background">
+
+    <!-- Persistent Right-Side RTL Sidebar (Desktop >= lg) -->
+    <aside class="hidden lg:flex lg:flex-col w-[272px] shrink-0 bg-card-background border-l border-border-subtle min-h-screen justify-between">
+      <div class="flex flex-col">
+        <!-- Brand Header -->
+        <div class="h-[76px] px-gutter-lg flex items-center justify-between border-b border-border-subtle">
+          <a href="../home-desktop/Homepage.html" class="flex items-center gap-gutter-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent rounded">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M5 14C5 9.58172 8.58172 6 13 6H25L20 12.5H13.5C12.1193 12.5 11 13.6193 11 15V18H21.5L16.5 24.5H5V14Z" fill="#B8E45A"></path><path d="M31 22C31 26.4183 27.4183 30 23 30H11L16 23.5H22.5C23.8807 23.5 25 22.3807 25 21V18H14.5L19.5 11.5H31V22Z" fill="#F2F4EF"></path></svg>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary-text leading-none">بیترنو</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text tracking-wider mt-0.5">biterno</span>
+            </div>
+          </a>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-surface-subtle text-muted-text border border-border-subtle">پنل کاربری</span>
+        </div>
+
+        <!-- Navigation Groups -->
+        <nav aria-label="منوی اصلی داشبورد" class="p-gutter-md flex flex-col gap-gutter-md">
+
+          <!-- Group 1: نمای کلی -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="px-3 py-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-muted-text">نمای کلی</span>
+            </div>
+            <!-- COMPONENT: sidebar-nav-active -->
+            <a href="#dashboard" data-component-id="sidebar-nav-active" data-component-type="navigation" data-component-variant="active" aria-current="page" class="flex items-center justify-between px-3 py-2.5 rounded-md bg-primary-navy text-on-primary-navy transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-bright-teal" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">داشبورد</span>
+              </span>
+              <span class="w-1.5 h-1.5 rounded-full bg-bright-teal" aria-hidden="true"></span>
+            </a>
+          </div>
+
+          <div class="border-t border-border-subtle"></div>
+
+          <!-- Group 2: معاملات و دارایی‌ها -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="px-3 py-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-muted-text">معاملات و دارایی‌ها</span>
+            </div>
+            <a href="#quick-trade" data-component-id="sidebar-nav-item" data-component-type="navigation" data-component-variant="default" class="flex items-center gap-gutter-sm px-3 py-2 rounded-md text-primary-text hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">bolt</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">خریدوفروش سریع</span>
+            </a>
+            <a href="../rates-desktop/ExchangeRates.html" data-component-id="sidebar-nav-item" data-component-type="navigation" data-component-variant="default" class="flex items-center gap-gutter-sm px-3 py-2 rounded-md text-primary-text hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">candlestick_chart</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">بازار ارزها</span>
+            </a>
+            <a href="#wallet" data-component-id="sidebar-nav-item" data-component-type="navigation" data-component-variant="default" class="flex items-center gap-gutter-sm px-3 py-2 rounded-md text-primary-text hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">account_balance_wallet</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">کیف پول</span>
+            </a>
+            <a href="#deposit" data-component-id="sidebar-nav-item" data-component-type="navigation" data-component-variant="default" class="flex items-center gap-gutter-sm px-3 py-2 rounded-md text-primary-text hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">arrow_downward</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">واریز</span>
+            </a>
+            <a href="#withdraw" data-component-id="sidebar-nav-item" data-component-type="navigation" data-component-variant="default" class="flex items-center gap-gutter-sm px-3 py-2 rounded-md text-primary-text hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">arrow_upward</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">برداشت</span>
+            </a>
+            <a href="#transactions" data-component-id="sidebar-nav-item" data-component-type="navigation" data-component-variant="default" class="flex items-center gap-gutter-sm px-3 py-2 rounded-md text-primary-text hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">receipt_long</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">تاریخچه تراکنش‌ها</span>
+            </a>
+          </div>
+
+          <div class="border-t border-border-subtle"></div>
+
+          <!-- Group 3: خدمات ویژه -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="px-3 py-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-muted-text">خدمات ویژه</span>
+            </div>
+            <a href="#special-services" data-component-id="sidebar-nav-upcoming" data-component-type="navigation" data-component-variant="upcoming" class="flex items-center justify-between px-3 py-2 rounded-md text-primary-text hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">smart_toy</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">ربات‌های معاملاتی</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-soft-mint text-on-soft-mint">به‌زودی</span>
+            </a>
+            <a href="#special-services" data-component-id="sidebar-nav-upcoming" data-component-type="navigation" data-component-variant="upcoming" class="flex items-center justify-between px-3 py-2 rounded-md text-primary-text hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">hub</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">استخر مشارکت</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-soft-mint text-on-soft-mint">به‌زودی</span>
+            </a>
+            <a href="#referral" data-component-id="sidebar-nav-item" data-component-type="navigation" data-component-variant="default" class="flex items-center gap-gutter-sm px-3 py-2 rounded-md text-primary-text hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">group_add</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">دعوت از دوستان</span>
+            </a>
+          </div>
+
+          <div class="border-t border-border-subtle"></div>
+
+          <!-- Group 4: حساب کاربری -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="px-3 py-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-muted-text">حساب کاربری</span>
+            </div>
+            <a href="#profile" data-component-id="sidebar-nav-item" data-component-type="navigation" data-component-variant="default" class="flex items-center gap-gutter-sm px-3 py-2 rounded-md text-primary-text hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">person</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">پروفایل</span>
+            </a>
+            <a href="#kyc" data-component-id="sidebar-nav-item" data-component-type="navigation" data-component-variant="default" class="flex items-center justify-between px-3 py-2 rounded-md text-primary-text hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">verified_user</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">احراز هویت</span>
+              </span>
+              <span class="w-2 h-2 rounded-full bg-positive" title="تاییدشده" aria-hidden="true"></span>
+            </a>
+            <a href="#security" data-component-id="sidebar-nav-item" data-component-type="navigation" data-component-variant="default" class="flex items-center gap-gutter-sm px-3 py-2 rounded-md text-primary-text hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">shield</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">امنیت</span>
+            </a>
+            <a href="#settings" data-component-id="sidebar-nav-item" data-component-type="navigation" data-component-variant="default" class="flex items-center gap-gutter-sm px-3 py-2 rounded-md text-primary-text hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">tune</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">تنظیمات</span>
+            </a>
+          </div>
+
+          <div class="border-t border-border-subtle"></div>
+
+          <!-- Group 5: پشتیبانی -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="px-3 py-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-muted-text">پشتیبانی</span>
+            </div>
+            <a href="#tickets" data-component-id="sidebar-nav-item" data-component-type="navigation" data-component-variant="default" class="flex items-center gap-gutter-sm px-3 py-2 rounded-md text-primary-text hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">support_agent</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">تیکت‌های پشتیبانی</span>
+            </a>
+            <a href="#help" data-component-id="sidebar-nav-item" data-component-type="navigation" data-component-variant="default" class="flex items-center gap-gutter-sm px-3 py-2 rounded-md text-primary-text hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">help_outline</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md">راهنما</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: Demo Notice -->
+      <div class="p-gutter-md border-t border-border-subtle">
+        <div class="bg-main-background border border-border-subtle rounded-lg p-3 flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-title-md text-teal-text mt-0.5 shrink-0" aria-hidden="true">info</span>
+          <p data-design-text-token="body-sm" class="text-body-sm text-secondary-text text-pretty">
+            نسخه پیش‌نمایش داشبورد؛ داده‌ها و مقادیر مالی نمایشی (دمو) هستند.
+          </p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header -->
+      <header class="h-[76px] bg-card-background border-b border-border-subtle px-page-margin-mobile lg:px-gutter-xl flex items-center justify-between gap-gutter-md sticky top-0 z-30">
+        <!-- Right: Mobile Menu Trigger + Page Title -->
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button type="button" id="mobile-menu-open" aria-label="باز کردن منوی ناوبری" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-subtle text-primary-text border border-border-subtle">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary-text leading-tight">داشبورد</h1>
+            <p data-design-text-token="body-sm" class="text-body-sm text-secondary-text hidden sm:block whitespace-nowrap">نمای کلی دارایی‌ها و وضعیت بازار</p>
+          </div>
+        </div>
+
+        <!-- Center/Left: Search + Verification + Notifications + Profile -->
+        <div class="flex items-center gap-gutter-sm lg:gap-gutter-md shrink-0">
+          <!-- Search / Quick Nav -->
+          <div class="hidden md:flex items-center relative w-64 lg:w-72">
+            <span class="material-symbols-outlined text-title-md text-secondary-text absolute right-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" aria-label="جستجو در داشبورد" placeholder="جستجوی ارز، تراکنش یا بخش..." class="w-full bg-main-background border border-border-subtle rounded-md py-2 pr-10 pl-12 font-body text-body-sm text-primary-text placeholder:text-secondary-text focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent focus:border-teal-accent">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted-text bg-card-background border border-border-subtle rounded px-1.5 py-0.5 absolute left-2 pointer-events-none">⌘K</span>
+          </div>
+
+          <!-- Account Verification Status Indicator -->
+          <span data-component-id="status-badge-verified" data-component-type="badge" data-component-variant="verified" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-soft-mint text-on-soft-mint">
+            <span class="material-symbols-outlined text-label-lg text-teal-text" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">احراز هویت تاییدشده</span>
+          </span>
+
+          <!-- Notification Button + Popover -->
+          <div class="relative">
+            <button type="button" id="notif-toggle" aria-label="اعلان‌های حساب" aria-expanded="false" class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-main-background border border-border-subtle text-primary-text hover:bg-surface-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-teal-accent border-2 border-card-background absolute top-2 right-2" aria-label="اعلان خوانده‌نشده"></span>
+            </button>
+
+            <!-- Notifications Dropdown -->
+            <div id="notif-popover" hidden data-component-id="notification-panel" data-component-type="notification" data-component-variant="popover" class="absolute left-0 mt-2 w-80 bg-card-background border border-border-subtle rounded-lg shadow-xl z-40 overflow-hidden">
+              <div class="px-gutter-md py-3 border-b border-border-subtle flex items-center justify-between bg-surface-subtle">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-primary-text">اعلان‌ها</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-soft-mint text-on-soft-mint">۲ جدید</span>
+              </div>
+              <div class="divide-y divide-border-subtle">
+                <div class="p-3.5 flex items-start gap-2.5 bg-main-background">
+                  <span class="w-2 h-2 rounded-full bg-teal-accent mt-2 shrink-0" aria-hidden="true"></span>
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text">تکمیل واریز تومانی (دمو)</span>
+                    <span data-design-text-token="body-sm" class="text-body-sm text-secondary-text">مبلغ ۵۰,۰۰۰,۰۰۰ تومان به کیف پول اضافه شد.</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-text">۱۰ دقیقه پیش</span>
+                  </div>
+                </div>
+                <div class="p-3.5 flex items-start gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-border-strong mt-2 shrink-0" aria-hidden="true"></span>
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text">ورود موفق به حساب کاربری</span>
+                    <span data-design-text-token="body-sm" class="text-body-sm text-secondary-text">نشست فعال در دسکتاپ ثبت شد.</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-text">۲ ساعت پیش</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- User Avatar & Profile Dropdown -->
+          <div class="relative">
+            <button type="button" id="profile-toggle" aria-expanded="false" class="inline-flex items-center gap-2.5 pl-2 pr-1.5 py-1.5 rounded-md bg-main-background border border-border-subtle hover:bg-surface-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent transition-colors duration-state-change">
+              <span class="w-8 h-8 rounded-full bg-primary-navy text-on-primary-navy font-label text-label-md flex items-center justify-center">ار</span>
+              <span class="hidden sm:flex flex-col text-right">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text leading-tight">امیرحسین رضایی</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text leading-tight">کاربر تاییدشده</span>
+              </span>
+              <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">expand_more</span>
+            </button>
+
+            <div id="profile-dropdown" hidden class="absolute left-0 mt-2 w-56 bg-card-background border border-border-subtle rounded-lg shadow-xl z-40 py-1.5">
+              <a href="#profile" class="flex items-center gap-2.5 px-4 py-2 text-primary-text hover:bg-surface-subtle">
+                <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">person</span>
+                <span data-design-text-token="body-md" class="text-body-md">پروفایل کاربری</span>
+              </a>
+              <a href="#security" class="flex items-center gap-2.5 px-4 py-2 text-primary-text hover:bg-surface-subtle">
+                <span class="material-symbols-outlined text-title-md text-secondary-text" aria-hidden="true">shield</span>
+                <span data-design-text-token="body-md" class="text-body-md">تنظیمات امنیت</span>
+              </a>
+              <div class="my-1 border-t border-border-subtle"></div>
+              <a href="../login-desktop/AccountLogin.html" class="flex items-center gap-2.5 px-4 py-2 text-on-negative-surface hover:bg-negative-surface">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+                <span data-design-text-token="body-md" class="text-body-md">خروج از حساب</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Container -->
+      <main class="flex-1 px-page-margin-mobile lg:px-gutter-xl py-gutter-lg max-w-[1200px] w-full mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- A. Welcome Section -->
+        <section aria-label="خوش‌آمدگویی و وضعیت حساب" class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary-text">سلام، خوش اومدی</h2>
+            <p data-design-text-token="body-md" class="text-body-md text-secondary-text text-pretty">وضعیت دارایی‌ها و فعالیت‌های حساب خودت رو از اینجا دنبال کن.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-card-background border border-border-subtle text-primary-text">
+              <span class="w-2 h-2 rounded-full bg-positive" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">حساب فعال • سطح تاییدشده</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-subtle border border-border-subtle text-muted-text">
+              <span class="material-symbols-outlined text-label-lg text-teal-text" aria-hidden="true">science</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">داده‌های نمایشی (دمو)</span>
+            </span>
+          </div>
+        </section>
+
+        <!-- B & C: Total Asset Overview + Quick Actions -->
+        <section aria-label="خلاصه دارایی‌ها و اقدامات سریع" class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- B. Total Asset Overview (Asymmetric Editorial Composition) -->
+          <div class="xl:col-span-8 bg-card-background border border-border-subtle rounded-xl overflow-hidden grid grid-cols-1 md:grid-cols-12 shadow-sm">
+            <!-- Primary Focal Navy Block -->
+            <div class="md:col-span-7 bg-gradient-to-br from-primary-navy to-midnight-blue text-on-primary-navy p-gutter-lg flex flex-col justify-between gap-gutter-lg relative overflow-hidden">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-2">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-muted-text">ارزش کل پرتفوی</span>
+                  <button type="button" id="portfolio-info-btn" aria-label="توضیح داده‌های نمایشی" class="text-muted-text hover:text-bright-teal transition-colors">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">info</span>
+                  </button>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-secondary-navy text-bright-teal border border-secondary-navy">مقادیر دمو</span>
+              </div>
+
+              <div class="flex flex-col gap-2">
+                <div class="flex items-baseline gap-2.5 flex-wrap">
+                  <span data-design-text-token="display-lg" class="font-mono text-display-lg-mobile lg:text-display-lg font-extrabold text-on-primary-navy tabular-nums leading-none">482,650,000</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md text-muted-text">تومان</span>
+                </div>
+                <div class="flex items-center gap-3 flex-wrap pt-1">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-muted-text tabular-nums">≈ 7,030.60 USDT</span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-positive-surface text-on-positive-surface tabular-nums">
+                    <span class="material-symbols-outlined text-label-md" aria-hidden="true">trending_up</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm font-semibold">+2.65%</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">(۲۴ ساعت)</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-secondary-navy flex items-center justify-between text-muted-text">
+                <span data-design-text-token="body-sm" class="text-body-sm">تغییر ۲۴ ساعته پرتفوی</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-bright-teal tabular-nums">+12,480,000 تومان</span>
+              </div>
+            </div>
+
+            <!-- Secondary Clean Breakdown Block -->
+            <div class="md:col-span-5 p-gutter-lg flex flex-col justify-between gap-gutter-md bg-card-background">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex flex-col gap-1 pb-gutter-md border-b border-border-subtle">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">موجودی در دسترس</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-teal-text tabular-nums">86.6%</span>
+                  </div>
+                  <div class="flex items-baseline gap-1.5">
+                    <span data-design-text-token="headline-sm" class="font-mono text-headline-sm font-bold text-primary-text tabular-nums">418,200,000</span>
+                    <span data-design-text-token="body-sm" class="text-body-sm text-secondary-text">تومان</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">موجودی قفل‌شده (در انتظار)</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-muted-text tabular-nums">13.4%</span>
+                  </div>
+                  <div class="flex items-baseline gap-1.5">
+                    <span data-design-text-token="headline-sm" class="font-mono text-headline-sm font-bold text-primary-text tabular-nums">64,450,000</span>
+                    <span data-design-text-token="body-sm" class="text-body-sm text-secondary-text">تومان</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Proportional Visual Bar -->
+              <div class="flex flex-col gap-1.5">
+                <div class="w-full h-2 rounded-full bg-surface-subtle overflow-hidden flex">
+                  <div class="h-full bg-teal-accent" style="width: 86.6%;"></div>
+                  <div class="h-full bg-border-strong" style="width: 13.4%;"></div>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-text">نسبت نقدشوندگی فوری حساب</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- C. Quick Actions -->
+          <div class="xl:col-span-4 bg-card-background border border-border-subtle rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm">
+            <div class="flex items-center justify-between">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary-text">اقدامات سریع</h3>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-text">معامله و انتقال فوری</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <button type="button" data-quick-action="خرید رمزارز" class="quick-action-btn flex flex-col items-start gap-2.5 p-3.5 rounded-lg bg-teal-text text-on-teal-text hover:bg-primary-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-navy transition-colors duration-state-change text-right">
+                <span class="w-9 h-9 rounded-md bg-card-background/15 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_shopping_cart</span>
+                </span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">خرید رمزارز</span>
+              </button>
+
+              <button type="button" data-quick-action="فروش رمزارز" class="quick-action-btn flex flex-col items-start gap-2.5 p-3.5 rounded-lg bg-primary-navy text-on-primary-navy hover:bg-secondary-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent transition-colors duration-state-change text-right">
+                <span class="w-9 h-9 rounded-md bg-card-background/10 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md text-bright-teal" aria-hidden="true">sell</span>
+                </span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">فروش رمزارز</span>
+              </button>
+
+              <button type="button" data-quick-action="واریز" class="quick-action-btn flex flex-col items-start gap-2.5 p-3.5 rounded-lg bg-main-background border border-border-subtle text-primary-text hover:border-teal-accent hover:bg-soft-mint focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent transition-colors duration-state-change text-right">
+                <span class="w-9 h-9 rounded-md bg-soft-mint text-on-soft-mint flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+                </span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">واریز</span>
+              </button>
+
+              <button type="button" data-quick-action="برداشت" class="quick-action-btn flex flex-col items-start gap-2.5 p-3.5 rounded-lg bg-main-background border border-border-subtle text-primary-text hover:border-border-strong hover:bg-surface-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-accent transition-colors duration-state-change text-right">
+                <span class="w-9 h-9 rounded-md bg-surface-subtle text-primary-text flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_upward</span>
+                </span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">برداشت</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- D & E: Portfolio Performance Chart + My Assets -->
+        <section aria-label="روند عملکرد پرتفوی و دارایی‌های من" class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- D. Portfolio Performance -->
+          <div class="xl:col-span-7 bg-card-background border border-border-subtle rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary-text">عملکرد پرتفوی</h3>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded-full bg-surface-subtle text-muted-text">داده‌های دمو</span>
+                </div>
+                <div class="flex items-baseline gap-2.5">
+                  <span id="chart-current-value" data-design-text-token="title-md" class="font-mono text-title-md font-bold text-primary-text tabular-nums">482,650,000 تومان</span>
+                  <span id="chart-change-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-positive-surface text-on-positive-surface tabular-nums">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm font-semibold">+8.42%</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Time Filters -->
+              <div role="tablist" aria-label="بازه زمانی نمودار" class="inline-flex items-center bg-main-background border border-border-subtle rounded-lg p-1 gap-1 self-start sm:self-auto">
+                <button type="button" role="tab" aria-selected="false" data-range="1D" class="chart-tab px-2.5 py-1 rounded font-label text-label-md text-secondary-text hover:text-primary-text transition-colors">۱ روز</button>
+                <button type="button" role="tab" aria-selected="false" data-range="1W" class="chart-tab px-2.5 py-1 rounded font-label text-label-md text-secondary-text hover:text-primary-text transition-colors">۱ هفته</button>
+                <button type="button" role="tab" aria-selected="true" data-range="1M" class="chart-tab px-2.5 py-1 rounded font-label text-label-md bg-primary-navy text-on-primary-navy transition-colors">۱ ماه</button>
+                <button type="button" role="tab" aria-selected="false" data-range="3M" class="chart-tab px-2.5 py-1 rounded font-label text-label-md text-secondary-text hover:text-primary-text transition-colors">۳ ماه</button>
+                <button type="button" role="tab" aria-selected="false" data-range="1Y" class="chart-tab px-2.5 py-1 rounded font-label text-label-md text-secondary-text hover:text-primary-text transition-colors">۱ سال</button>
+              </div>
+            </div>
+
+            <!-- Financial Area SVG Chart -->
+            <div class="relative pt-2">
+              <div class="grid grid-cols-12 items-center gap-2">
+                <!-- Y-axis labels -->
+                <div class="col-span-2 hidden sm:flex flex-col justify-between h-52 py-1 text-left font-mono text-mono-sm text-secondary-text tabular-nums">
+                  <span>500M</span>
+                  <span>475M</span>
+                  <span>450M</span>
+                  <span>425M</span>
+                </div>
+                <!-- Chart Canvas -->
+                <div class="col-span-12 sm:col-span-10 h-52 relative">
+                  <svg id="portfolio-svg" viewBox="0 0 600 200" class="w-full h-full overflow-visible" preserveAspectRatio="none" aria-label="نمودار روند ارزش پرتفوی">
+                    <defs>
+                      <linearGradient id="portfolioAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#B8E45A" stop-opacity="0.18"></stop>
+                        <stop offset="100%" stop-color="#B8E45A" stop-opacity="0.0"></stop>
+                      </linearGradient>
+                    </defs>
+                    <!-- Horizontal Gridlines -->
+                    <line x1="0" y1="20" x2="600" y2="20" stroke="#343D3E" stroke-dasharray="4 4"></line>
+                    <line x1="0" y1="75" x2="600" y2="75" stroke="#343D3E" stroke-dasharray="4 4"></line>
+                    <line x1="0" y1="130" x2="600" y2="130" stroke="#343D3E" stroke-dasharray="4 4"></line>
+                    <line x1="0" y1="185" x2="600" y2="185" stroke="#343D3E"></line>
+
+                    <!-- Area & Line Paths -->
+                    <path id="portfolio-area" d="M0,155 C70,150 110,128 175,134 C240,140 285,95 350,88 C415,82 465,58 530,45 L600,32 L600,185 L0,185 Z" fill="url(#portfolioAreaGrad)"></path>
+                    <path id="portfolio-line" d="M0,155 C70,150 110,128 175,134 C240,140 285,95 350,88 C415,82 465,58 530,45 L600,32" fill="none" stroke="#B8E45A" stroke-width="2.5" stroke-linecap="round"></path>
+
+                    <!-- Active Highlight Point -->
+                    <line x1="465" y1="20" x2="465" y2="185" stroke="#CBD5E1" stroke-dasharray="3 3"></line>
+                    <circle cx="465" cy="58" r="5" fill="#FFFFFF" stroke="#B8E45A" stroke-width="2.5"></circle>
+                  </svg>
+
+                  <!-- Floating Tooltip Marker -->
+                  <div class="hidden sm:flex flex-col bg-primary-navy text-on-primary-navy rounded px-2.5 py-1.5 shadow-md absolute top-3 left-20 pointer-events-none">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-text">۱۸ آذر (نمونه)</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm font-semibold tabular-nums">476,120,000 تومان</span>
+                  </div>
+                </div>
+              </div>
+              <!-- X-axis labels -->
+              <div class="flex items-center justify-between sm:pr-[16.6%] pt-2 font-label text-label-sm text-secondary-text">
+                <span>۲۸ آبان</span>
+                <span>۵ آذر</span>
+                <span>۱۲ آذر</span>
+                <span>۱۹ آذر</span>
+                <span>۲۶ آذر</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- E. My Assets -->
+          <div class="xl:col-span-5 bg-card-background border border-border-subtle rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary-text">دارایی‌های من</h3>
+                <p data-design-text-token="body-sm" class="text-body-sm text-secondary-text">ترکیب دارایی‌های نمونه (دمو)</p>
+              </div>
+              <a href="#wallet" class="inline-flex items-center gap-1 text-teal-text hover:text-primary-text transition-colors">
+                <span data-design-text-token="label-md" class="font-label text-label-md">کیف پول</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              </a>
+            </div>
+
+            <div class="divide-y divide-border-subtle">
+              <!-- Asset 1: Tether -->
+              <div class="py-3 flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="w-9 h-9 rounded-full bg-soft-mint text-on-soft-mint font-mono text-mono-sm font-bold flex items-center justify-center shrink-0">USDT</span>
+                  <div class="min-w-0">
+                    <div data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text">تتر (نمونه)</div>
+                    <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text tabular-nums">3,120.00 USDT</div>
+                  </div>
+                </div>
+                <div class="flex flex-col items-end gap-1 shrink-0">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary-text tabular-nums">213,750,000 ت</span>
+                  <div class="flex items-center gap-2">
+                    <div class="w-16 h-1.5 rounded-full bg-surface-subtle overflow-hidden">
+                      <div class="h-full bg-teal-accent" style="width: 44.3%;"></div>
+                    </div>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text tabular-nums">44.3%</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Asset 2: Bitcoin -->
+              <div class="py-3 flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="w-9 h-9 rounded-full bg-primary-navy text-bright-teal font-mono text-mono-sm font-bold flex items-center justify-center shrink-0">BTC</span>
+                  <div class="min-w-0">
+                    <div data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text">بیت‌کوین (نمونه)</div>
+                    <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text tabular-nums">0.0215 BTC</div>
+                  </div>
+                </div>
+                <div class="flex flex-col items-end gap-1 shrink-0">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary-text tabular-nums">142,400,000 ت</span>
+                  <div class="flex items-center gap-2">
+                    <div class="w-16 h-1.5 rounded-full bg-surface-subtle overflow-hidden">
+                      <div class="h-full bg-primary-navy" style="width: 29.5%;"></div>
+                    </div>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text tabular-nums">29.5%</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Asset 3: Toman -->
+              <div class="py-3 flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="w-9 h-9 rounded-full bg-surface-subtle border border-border-subtle text-primary-text font-mono text-mono-sm font-bold flex items-center justify-center shrink-0">IRR</span>
+                  <div class="min-w-0">
+                    <div data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text">تومان ایران</div>
+                    <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text tabular-nums">78,500,000 IRR</div>
+                  </div>
+                </div>
+                <div class="flex flex-col items-end gap-1 shrink-0">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary-text tabular-nums">78,500,000 ت</span>
+                  <div class="flex items-center gap-2">
+                    <div class="w-16 h-1.5 rounded-full bg-surface-subtle overflow-hidden">
+                      <div class="h-full bg-bright-teal" style="width: 16.3%;"></div>
+                    </div>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text tabular-nums">16.3%</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Asset 4: Ethereum -->
+              <div class="py-3 flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="w-9 h-9 rounded-full bg-midnight-blue text-on-midnight-blue font-mono text-mono-sm font-bold flex items-center justify-center shrink-0">ETH</span>
+                  <div class="min-w-0">
+                    <div data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text">اتریوم (نمونه)</div>
+                    <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text tabular-nums">0.2140 ETH</div>
+                  </div>
+                </div>
+                <div class="flex flex-col items-end gap-1 shrink-0">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary-text tabular-nums">48,000,000 ت</span>
+                  <div class="flex items-center gap-2">
+                    <div class="w-16 h-1.5 rounded-full bg-surface-subtle overflow-hidden">
+                      <div class="h-full bg-muted-text" style="width: 9.9%;"></div>
+                    </div>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text tabular-nums">9.9%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- F & G: Recent Transactions + Market Overview -->
+        <section aria-label="تراکنش‌های اخیر و نمای کلی بازار" class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- F. Recent Transactions -->
+          <div class="xl:col-span-7 bg-card-background border border-border-subtle rounded-xl overflow-hidden flex flex-col shadow-sm">
+            <div class="px-gutter-lg py-gutter-md border-b border-border-subtle flex items-center justify-between">
+              <div>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary-text">تراکنش‌های اخیر</h3>
+                <p data-design-text-token="body-sm" class="text-body-sm text-secondary-text">آخرین فعالیت‌های ثبت‌شده (داده‌های نمونه)</p>
+              </div>
+              <a href="#transactions" class="inline-flex items-center gap-1 text-teal-text hover:text-primary-text transition-colors">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">مشاهده همه تراکنش‌ها</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              </a>
+            </div>
+
+            <div class="overflow-x-auto flex-1">
+              <table class="w-full text-right border-collapse">
+                <thead class="bg-surface-subtle border-b border-border-subtle">
+                  <tr>
+                    <th scope="col" class="py-3 px-gutter-md text-muted-text font-label text-label-md whitespace-nowrap">نوع تراکنش</th>
+                    <th scope="col" class="py-3 px-3 text-muted-text font-label text-label-md whitespace-nowrap">دارایی</th>
+                    <th scope="col" class="py-3 px-3 text-muted-text font-label text-label-md whitespace-nowrap">مقدار</th>
+                    <th scope="col" class="py-3 px-3 text-muted-text font-label text-label-md whitespace-nowrap">تاریخ</th>
+                    <th scope="col" class="py-3 px-gutter-md text-left text-muted-text font-label text-label-md whitespace-nowrap">وضعیت</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border-subtle">
+                  <tr class="hover:bg-main-background transition-colors duration-state-change">
+                    <td class="py-3.5 px-gutter-md whitespace-nowrap">
+                      <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-md bg-soft-mint text-on-soft-mint flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-label-lg" aria-hidden="true">bolt</span></span>
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text">خرید فوری</span>
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-3 font-mono text-mono-md text-primary-text whitespace-nowrap">USDT</td>
+                    <td class="py-3.5 px-3 font-mono text-mono-md text-primary-text tabular-nums whitespace-nowrap">500.00</td>
+                    <td class="py-3.5 px-3 font-body text-body-sm text-secondary-text whitespace-nowrap">۱۴۰۵/۰۹/۲۶ • ۱۴:۱۸</td>
+                    <td class="py-3.5 px-gutter-md text-left whitespace-nowrap">
+                      <span data-component-id="status-badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-positive-surface text-on-positive-surface whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-positive shrink-0" aria-hidden="true"></span>
+                        <span data-design-text-token="label-md" class="font-label text-label-md">موفق</span>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-main-background transition-colors duration-state-change">
+                    <td class="py-3.5 px-gutter-md whitespace-nowrap">
+                      <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-md bg-surface-subtle text-primary-text flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_downward</span></span>
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text">واریز</span>
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-3 font-mono text-mono-md text-primary-text whitespace-nowrap">IRR</td>
+                    <td class="py-3.5 px-3 font-mono text-mono-md text-primary-text tabular-nums whitespace-nowrap">50,000,000 ت</td>
+                    <td class="py-3.5 px-3 font-body text-body-sm text-secondary-text whitespace-nowrap">۱۴۰۵/۰۹/۲۶ • ۱۱:۴۰</td>
+                    <td class="py-3.5 px-gutter-md text-left whitespace-nowrap">
+                      <span data-component-id="status-badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-positive-surface text-on-positive-surface whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-positive shrink-0" aria-hidden="true"></span>
+                        <span data-design-text-token="label-md" class="font-label text-label-md">موفق</span>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-main-background transition-colors duration-state-change">
+                    <td class="py-3.5 px-gutter-md whitespace-nowrap">
+                      <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-md bg-surface-subtle text-primary-text flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_upward</span></span>
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text">برداشت</span>
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-3 font-mono text-mono-md text-primary-text whitespace-nowrap">BTC</td>
+                    <td class="py-3.5 px-3 font-mono text-mono-md text-primary-text tabular-nums whitespace-nowrap">0.0045</td>
+                    <td class="py-3.5 px-3 font-body text-body-sm text-secondary-text whitespace-nowrap">۱۴۰۵/۰۹/۲۵ • ۱۸:۰۵</td>
+                    <td class="py-3.5 px-gutter-md text-left whitespace-nowrap">
+                      <span data-component-id="status-badge-pending" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-surface text-on-warning-surface whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-on-warning-surface shrink-0" aria-hidden="true"></span>
+                        <span data-design-text-token="label-md" class="font-label text-label-md">در انتظار</span>
+                      </span>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-main-background transition-colors duration-state-change">
+                    <td class="py-3.5 px-gutter-md whitespace-nowrap">
+                      <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-md bg-negative-surface text-on-negative-surface flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-label-lg" aria-hidden="true">sell</span></span>
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text">فروش فوری</span>
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-3 font-mono text-mono-md text-primary-text whitespace-nowrap">ETH</td>
+                    <td class="py-3.5 px-3 font-mono text-mono-md text-primary-text tabular-nums whitespace-nowrap">0.1200</td>
+                    <td class="py-3.5 px-3 font-body text-body-sm text-secondary-text whitespace-nowrap">۱۴۰۵/۰۹/۲۴ • ۰۹:۱۲</td>
+                    <td class="py-3.5 px-gutter-md text-left whitespace-nowrap">
+                      <span data-component-id="status-badge-failed" data-component-type="badge" data-component-variant="error" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-negative-surface text-on-negative-surface whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-negative shrink-0" aria-hidden="true"></span>
+                        <span data-design-text-token="label-md" class="font-label text-label-md">ناموفق</span>
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- G. Market Overview (Direct Exchange, NO order book) -->
+          <div class="xl:col-span-5 bg-card-background border border-border-subtle rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary-text">نمای کلی بازار</h3>
+                <p data-design-text-token="body-sm" class="text-body-sm text-secondary-text">قیمت‌های مرجع نمایشی (دمو)</p>
+              </div>
+              <a href="../rates-desktop/ExchangeRates.html" class="inline-flex items-center gap-1 text-teal-text hover:text-primary-text transition-colors">
+                <span data-design-text-token="label-md" class="font-label text-label-md">همه نرخ‌ها</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              </a>
+            </div>
+
+            <div class="divide-y divide-border-subtle">
+              <!-- Market Row 1 -->
+              <div class="py-3 flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-9 h-9 rounded-lg bg-primary-navy text-bright-teal font-mono text-mono-sm font-bold flex items-center justify-center">BTC</span>
+                  <div>
+                    <div data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text">بیت‌کوین</div>
+                    <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text">BTC / IRR</div>
+                  </div>
+                </div>
+                <svg viewBox="0 0 80 24" class="w-16 h-6 hidden sm:block" aria-hidden="true">
+                  <path d="M0,18 L15,15 L30,17 L45,10 L60,12 L80,4" fill="none" stroke="#35B879" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+                <div class="text-left">
+                  <div data-design-text-token="mono-md" class="font-mono text-mono-md text-primary-text tabular-nums">6,623,250,000 ت</div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-positive-surface tabular-nums">+2.14%</span>
+                </div>
+              </div>
+
+              <!-- Market Row 2 -->
+              <div class="py-3 flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-9 h-9 rounded-lg bg-soft-mint text-on-soft-mint font-mono text-mono-sm font-bold flex items-center justify-center">USDT</span>
+                  <div>
+                    <div data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text">تتر</div>
+                    <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text">USDT / IRR</div>
+                  </div>
+                </div>
+                <svg viewBox="0 0 80 24" class="w-16 h-6 hidden sm:block" aria-hidden="true">
+                  <path d="M0,14 L20,13 L40,11 L60,12 L80,9" fill="none" stroke="#35B879" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+                <div class="text-left">
+                  <div data-design-text-token="mono-md" class="font-mono text-mono-md text-primary-text tabular-nums">68,510 ت</div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-positive-surface tabular-nums">+1.08%</span>
+                </div>
+              </div>
+
+              <!-- Market Row 3 -->
+              <div class="py-3 flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-9 h-9 rounded-lg bg-midnight-blue text-on-midnight-blue font-mono text-mono-sm font-bold flex items-center justify-center">ETH</span>
+                  <div>
+                    <div data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text">اتریوم</div>
+                    <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text">ETH / IRR</div>
+                  </div>
+                </div>
+                <svg viewBox="0 0 80 24" class="w-16 h-6 hidden sm:block" aria-hidden="true">
+                  <path d="M0,8 L20,11 L40,9 L60,16 L80,19" fill="none" stroke="#F06D67" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+                <div class="text-left">
+                  <div data-design-text-token="mono-md" class="font-mono text-mono-md text-primary-text tabular-nums">224,299,000 ت</div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-negative-surface tabular-nums">-0.64%</span>
+                </div>
+              </div>
+
+              <!-- Market Row 4 -->
+              <div class="py-3 flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-9 h-9 rounded-lg bg-surface-subtle border border-border-subtle text-primary-text font-mono text-mono-sm font-bold flex items-center justify-center">USD</span>
+                  <div>
+                    <div data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text">دلار مرجع</div>
+                    <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-text">USD / IRR</div>
+                  </div>
+                </div>
+                <svg viewBox="0 0 80 24" class="w-16 h-6 hidden sm:block" aria-hidden="true">
+                  <path d="M0,16 L20,14 L40,12 L60,10 L80,8" fill="none" stroke="#35B879" stroke-width="2" stroke-linecap="round"></path>
+                </svg>
+                <div class="text-left">
+                  <div data-design-text-token="mono-md" class="font-mono text-mono-md text-primary-text tabular-nums">68,650 ت</div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-positive-surface tabular-nums">+1.24%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- H. Special Services Preview (Restrained Future Modules) -->
+        <section id="special-services" aria-label="خدمات ویژه و ماژول‌های آتی" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary-text">خدمات ویژه بیترنو</h3>
+              <p data-design-text-token="body-sm" class="text-body-sm text-secondary-text">ماژول‌های در دست توسعه برای مدیریت هوشمندانه‌تر دارایی‌ها</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Module 1: ربات‌های معاملاتی -->
+            <article class="bg-card-background border border-border-subtle rounded-xl p-gutter-lg flex items-start justify-between gap-gutter-md shadow-sm">
+              <div class="flex items-start gap-gutter-md">
+                <span class="w-12 h-12 rounded-xl bg-primary-navy text-bright-teal flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">smart_toy</span>
+                </span>
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h4 data-design-text-token="title-md" class="font-title text-title-md text-primary-text">ربات‌های معاملاتی</h4>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-soft-mint text-on-soft-mint">ماژول آتی • به‌زودی</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-secondary-text text-pretty">
+                    ابزار خودکارسازی تبدیل‌های دوره‌ای و مدیریت زمان‌بندی‌شده دارایی‌ها بر اساس تنظیمات دلخواه کاربر.
+                  </p>
+                </div>
+              </div>
+              <button type="button" disabled class="shrink-0 px-3 py-1.5 rounded-md bg-surface-subtle text-muted-text border border-border-subtle font-label text-label-md cursor-not-allowed">
+                به‌زودی
+              </button>
+            </article>
+
+            <!-- Module 2: استخر مشارکت -->
+            <article class="bg-card-background border border-border-subtle rounded-xl p-gutter-lg flex items-start justify-between gap-gutter-md shadow-sm">
+              <div class="flex items-start gap-gutter-md">
+                <span class="w-12 h-12 rounded-xl bg-soft-mint text-on-soft-mint flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">hub</span>
+                </span>
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h4 data-design-text-token="title-md" class="font-title text-title-md text-primary-text">استخر مشارکت</h4>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-soft-mint text-on-soft-mint">ماژول آتی • به‌زودی</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-secondary-text text-pretty">
+                    زیرساخت مشارکت شفاف دارایی‌ها در بخش خدمات ویژه بیترنو با گزارش‌گیری کامل و دسترسی مرحله‌ای.
+                  </p>
+                </div>
+              </div>
+              <button type="button" disabled class="shrink-0 px-3 py-1.5 rounded-md bg-surface-subtle text-muted-text border border-border-subtle font-label text-label-md cursor-not-allowed">
+                به‌زودی
+              </button>
+            </article>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog Modal (Interactive Preview for Quick Actions) -->
+  <div id="action-modal-backdrop" hidden class="fixed inset-0 bg-primary-navy/50 z-50 flex items-center justify-center p-gutter-md">
+    <div data-component-id="confirmation-dialog" data-component-type="modal" data-component-variant="confirmation" role="dialog" aria-modal="true" aria-labelledby="modal-action-title" class="bg-card-background border border-border-subtle rounded-xl shadow-2xl max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-10 h-10 rounded-full bg-soft-mint text-on-soft-mint flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified</span>
+          </span>
+          <div>
+            <h3 id="modal-action-title" data-design-text-token="title-md" class="font-title text-title-md text-primary-text">پیش‌نمایش اقدام سریع</h3>
+            <p data-design-text-token="body-sm" class="text-body-sm text-secondary-text">این بخش در فاز بعدی به صفحه اختصاصی متصل می‌شود.</p>
+          </div>
+        </div>
+        <button type="button" id="modal-close-btn" aria-label="بستن" class="w-8 h-8 rounded-md hover:bg-surface-subtle text-secondary-text flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="bg-main-background border border-border-subtle rounded-lg p-gutter-md flex items-center justify-between">
+        <span data-design-text-token="body-sm" class="text-body-sm text-secondary-text">عملیات انتخاب‌شده</span>
+        <span id="modal-action-name" data-design-text-token="label-lg" class="font-label text-label-lg text-primary-text">خرید رمزارز</span>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm">
+        <button type="button" id="modal-cancel-btn" class="px-gutter-md py-2 rounded bg-card-background border border-border-strong text-primary-text font-label text-label-lg hover:bg-surface-subtle">بستن</button>
+        <a href="../converter-desktop/CurrencyConverter.html" class="px-gutter-lg py-2 rounded bg-teal-text text-on-teal-text font-label text-label-lg hover:bg-primary-navy transition-colors">مشاهده مبدل فعلی</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Responsive Mobile Navigation Drawer (Foundation for < lg screens) -->
+  <div id="mobile-drawer-backdrop" hidden class="fixed inset-0 bg-primary-navy/50 z-50 lg:hidden flex justify-start">
+    <div class="w-72 bg-card-background min-h-screen p-gutter-md flex flex-col gap-gutter-md shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-border-subtle">
+        <span data-design-text-token="title-md" class="font-title text-title-md text-primary-text">منوی داشبورد بیترنو</span>
+        <button type="button" id="mobile-menu-close" aria-label="بستن منو" class="w-8 h-8 rounded-md bg-surface-subtle text-primary-text flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-1">
+        <a href="#dashboard" class="px-3 py-2.5 rounded-md bg-primary-navy text-on-primary-navy font-label text-label-lg">داشبورد</a>
+        <a href="#quick-trade" class="px-3 py-2 rounded-md text-primary-text hover:bg-surface-subtle font-body text-body-md">خریدوفروش سریع</a>
+        <a href="../rates-desktop/ExchangeRates.html" class="px-3 py-2 rounded-md text-primary-text hover:bg-surface-subtle font-body text-body-md">بازار ارزها</a>
+        <a href="#wallet" class="px-3 py-2 rounded-md text-primary-text hover:bg-surface-subtle font-body text-body-md">کیف پول</a>
+        <a href="#transactions" class="px-3 py-2 rounded-md text-primary-text hover:bg-surface-subtle font-body text-body-md">تاریخچه تراکنش‌ها</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Notifications & Profile Dropdowns
+      var notifBtn = document.getElementById('notif-toggle');
+      var notifPop = document.getElementById('notif-popover');
+      var profileBtn = document.getElementById('profile-toggle');
+      var profilePop = document.getElementById('profile-dropdown');
+
+      if (notifBtn && notifPop) {
+        notifBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var isHidden = notifPop.hasAttribute('hidden');
+          if (profilePop) profilePop.setAttribute('hidden', '');
+          if (isHidden) {
+            notifPop.removeAttribute('hidden');
+            notifBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            notifPop.setAttribute('hidden', '');
+            notifBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      if (profileBtn && profilePop) {
+        profileBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var isHidden = profilePop.hasAttribute('hidden');
+          if (notifPop) notifPop.setAttribute('hidden', '');
+          if (isHidden) {
+            profilePop.removeAttribute('hidden');
+            profileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            profilePop.setAttribute('hidden', '');
+            profileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      document.addEventListener('click', function () {
+        if (notifPop) notifPop.setAttribute('hidden', '');
+        if (profilePop) profilePop.setAttribute('hidden', '');
+      });
+
+      // Portfolio Chart Range Switcher (Demo Data)
+      var chartData = {
+        '1D': {
+          val: '482,650,000 تومان',
+          pct: '+2.65%',
+          line: 'M0,145 C80,140 160,120 240,125 C320,130 420,80 510,70 L600,52',
+          area: 'M0,145 C80,140 160,120 240,125 C320,130 420,80 510,70 L600,52 L600,185 L0,185 Z'
+        },
+        '1W': {
+          val: '482,650,000 تومان',
+          pct: '+4.18%',
+          line: 'M0,160 C90,152 170,138 250,118 C340,98 430,104 510,64 L600,42',
+          area: 'M0,160 C90,152 170,138 250,118 C340,98 430,104 510,64 L600,42 L600,185 L0,185 Z'
+        },
+        '1M': {
+          val: '482,650,000 تومان',
+          pct: '+8.42%',
+          line: 'M0,155 C70,150 110,128 175,134 C240,140 285,95 350,88 C415,82 465,58 530,45 L600,32',
+          area: 'M0,155 C70,150 110,128 175,134 C240,140 285,95 350,88 C415,82 465,58 530,45 L600,32 L600,185 L0,185 Z'
+        },
+        '3M': {
+          val: '482,650,000 تومان',
+          pct: '+14.90%',
+          line: 'M0,172 C100,165 180,145 270,132 C360,118 440,78 520,54 L600,26',
+          area: 'M0,172 C100,165 180,145 270,132 C360,118 440,78 520,54 L600,26 L600,185 L0,185 Z'
+        },
+        '1Y': {
+          val: '482,650,000 تومان',
+          pct: '+28.30%',
+          line: 'M0,180 C120,168 210,152 300,120 C390,88 480,68 540,40 L600,22',
+          area: 'M0,180 C120,168 210,152 300,120 C390,88 480,68 540,40 L600,22 L600,185 L0,185 Z'
+        }
+      };
+
+      var tabs = document.querySelectorAll('.chart-tab');
+      var lineEl = document.getElementById('portfolio-line');
+      var areaEl = document.getElementById('portfolio-area');
+      var valEl = document.getElementById('chart-current-value');
+      var pctEl = document.querySelector('#chart-change-badge span');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-range');
+          var d = chartData[key];
+          if (!d) return;
+          tabs.forEach(function (t) {
+            t.classList.remove('bg-primary-navy', 'text-on-primary-navy');
+            t.classList.add('text-secondary-text');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('bg-primary-navy', 'text-on-primary-navy');
+          tab.classList.remove('text-secondary-text');
+          tab.setAttribute('aria-selected', 'true');
+          if (lineEl) lineEl.setAttribute('d', d.line);
+          if (areaEl) areaEl.setAttribute('d', d.area);
+          if (valEl) valEl.textContent = d.val;
+          if (pctEl) pctEl.textContent = d.pct;
+        });
+      });
+
+      // Quick Action Confirmation Modal
+      var modalBackdrop = document.getElementById('action-modal-backdrop');
+      var modalActionName = document.getElementById('modal-action-name');
+      var closeModal = function () {
+        if (modalBackdrop) modalBackdrop.setAttribute('hidden', '');
+      };
+      document.querySelectorAll('.quick-action-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var label = btn.getAttribute('data-quick-action');
+          if (modalActionName && label) modalActionName.textContent = label;
+          if (modalBackdrop) modalBackdrop.removeAttribute('hidden');
+        });
+      });
+      var closeBtn = document.getElementById('modal-close-btn');
+      var cancelBtn = document.getElementById('modal-cancel-btn');
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+
+      // Mobile Navigation Drawer
+      var drawerOpen = document.getElementById('mobile-menu-open');
+      var drawerClose = document.getElementById('mobile-menu-close');
+      var drawerBackdrop = document.getElementById('mobile-drawer-backdrop');
+      if (drawerOpen && drawerBackdrop) {
+        drawerOpen.addEventListener('click', function () { drawerBackdrop.removeAttribute('hidden'); });
+      }
+      if (drawerClose && drawerBackdrop) {
+        drawerClose.addEventListener('click', function () { drawerBackdrop.setAttribute('hidden', ''); });
+      }
+    })();
+  </script>
+
+
+</body></html>

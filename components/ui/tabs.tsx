@@ -1,6 +1,7 @@
 'use client';
 
-import React from 'react';
+import React, { useId } from 'react';
+import { motion } from 'motion/react';
 import { cn } from '@/lib/utils';
 
 export interface TabOption<T extends string = string> {
@@ -25,6 +26,8 @@ export function Tabs<T extends string>({
   className,
   fullWidth = false,
 }: TabsProps<T>) {
+  const indicatorId = useId();
+
   return (
     <div
       role="tablist"
@@ -50,13 +53,26 @@ export function Tabs<T extends string>({
             aria-selected={selected}
             onClick={() => onChange(tab.id)}
             className={cn(
-              'rounded-md px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors duration-150 whitespace-nowrap cursor-pointer',
+              'relative rounded-md px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors duration-150 whitespace-nowrap cursor-pointer',
               selected
-                ? 'bg-brand-surface text-brand-text border border-brand-border shadow-sm'
-                : 'text-brand-text-muted hover:text-brand-text border border-transparent'
+                ? 'text-brand-text'
+                : 'text-brand-text-muted hover:text-brand-text'
             )}
           >
-            {tab.label}
+            {selected && (
+              <motion.span
+                layoutId={`active-tab-${indicatorId}`}
+                transition={{
+                  type: 'spring',
+                  stiffness: 440,
+                  damping: 36,
+                  mass: 0.7,
+                }}
+                aria-hidden="true"
+                className="absolute inset-0 rounded-md border border-brand-border bg-brand-surface shadow-sm"
+              />
+            )}
+            <span className="relative z-10">{tab.label}</span>
           </button>
         );
       })}

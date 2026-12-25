@@ -106,7 +106,7 @@ export function BrandIdentityView({ locale, dict }: { locale: Locale; dict: Dict
               {dict.brand.typographyTitle}
             </h2>
             <span className="font-mono text-xs text-brand-light-muted" dir="ltr">
-              Estedad + Inter
+              IBM Plex Sans Arabic + IBM Plex Mono
             </span>
           </div>
           <div className="flex flex-col gap-3">
