@@ -6,7 +6,6 @@ import { motion } from 'motion/react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { AssetIcon } from '@/components/ui/asset-icon';
 import { Badge } from '@/components/ui/badge';
-import { DemoNoticeBanner } from '@/components/ui/state-views';
 import { Tabs, type TabOption } from '@/components/ui/tabs';
 import { formatDecimalDisplay } from '@/lib/finance/decimal';
 import type { Dictionary } from '@/messages';
@@ -50,8 +49,6 @@ export function CurrencyDetailView({
         <BackArrow className="h-4 w-4" />
         <span>{dict.markets.detail.backToRates}</span>
       </Link>
-
-      <DemoNoticeBanner text={dict.markets.detail.demoWarning} />
 
       {/* Header KPI Strip */}
       <div className="grid grid-cols-1 gap-6 rounded-2xl border border-brand-border bg-brand-surface p-6 lg:grid-cols-12">

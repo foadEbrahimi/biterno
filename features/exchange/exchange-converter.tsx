@@ -15,7 +15,6 @@ import {
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { DemoNoticeBanner } from '@/components/ui/state-views';
 import {
   ASSET_PRECISION,
   formatDecimalDisplay,
@@ -448,7 +447,7 @@ export function ExchangeConverter({
           </>
         ) : (
           <Link
-            href={`/${locale}/dashboard?tab=transactions`}
+            href={`/${locale}/login`}
             className="inline-flex items-center gap-1.5 rounded-md border border-brand-border bg-brand-elevated px-4 py-2.5 text-sm font-semibold text-brand-text hover:border-brand-lime"
           >
             <span>{dict.exchange.receipt.viewHistory}</span>
@@ -475,8 +474,6 @@ export function ExchangeConverter({
           </h1>
           <p className="text-sm text-brand-text-muted">{dict.exchange.subtitle}</p>
         </div>
-
-        <DemoNoticeBanner text={dict.exchange.demoNotice} />
 
         {mode === 'guided' && step !== 'result' && renderGuidedStepper(step)}
 

@@ -18,7 +18,7 @@ export const commonFa = {
   footer: {
     description:
       'پلتفرم تخصصی اطلاعات مالی و تبدیل فوری دارایی‌های دیجیتال و فیات با تمرکز بر شفافیت نرخ‌ها و دقت محاسبات.',
-    disclaimer: 'تمامی نرخ‌ها، موجودی‌ها و تراکنش‌ها در این محیط به صورت نمونه نمایشی (Demo) ارائه شده‌اند.',
+    disclaimer: '',
     aboutTitle: 'درباره بیترنو',
     aboutLinks: {
       brandIdentity: 'هویت بصری',
@@ -34,7 +34,7 @@ export const commonFa = {
     newsletterDesc: 'خلاصه تحولات روزانه بازار ارز را دریافت کنید.',
     newsletterPlaceholder: 'ایمیل خود را وارد کنید',
     newsletterSubmit: 'عضویت',
-    newsletterThanks: 'ایمیل شما در پیش‌نمایش خبرنامه ثبت شد.',
+    newsletterThanks: 'ایمیل شما با موفقیت ثبت شد.',
     copyright: '© ۱۴۰۵ بیترنو. تمامی حقوق محفوظ است.',
     terms: 'قوانین',
     privacy: 'حریم خصوصی',

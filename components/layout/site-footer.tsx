@@ -29,7 +29,6 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
           <p className="max-w-xs text-sm text-brand-text-muted leading-relaxed">
             {dict.common.footer.description}
           </p>
-          <p className="text-xs text-brand-lime/90">{dict.common.footer.disclaimer}</p>
         </div>
 
         <div className="flex flex-col gap-2.5 md:col-span-2">
@@ -48,13 +47,13 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
               </Link>
             </li>
             <li>
-              <Link href={`/${locale}/brand`} className="hover:text-brand-lime transition-colors">
-                {dict.common.footer.aboutLinks.brandIdentity}
+              <Link href={`/${locale}/download`} className="hover:text-brand-lime transition-colors">
+                {dict.common.nav.download}
               </Link>
             </li>
             <li>
-              <Link href={`/${locale}/design-system`} className="hover:text-brand-lime transition-colors">
-                {dict.common.footer.aboutLinks.designSystem}
+              <Link href={`/${locale}/login`} className="hover:text-brand-lime transition-colors">
+                {dict.common.nav.login}
               </Link>
             </li>
           </ul>
@@ -113,15 +112,11 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 px-4 py-4 text-xs text-brand-text-muted sm:px-6">
           <span>{dict.common.footer.copyright}</span>
           <div className="flex items-center gap-4">
-            <Link href={`/${locale}/brand`} className="hover:text-brand-text">
-              {dict.common.nav.brand}
+            <Link href={`/${locale}/download`} className="hover:text-brand-text">
+              {dict.common.nav.download}
             </Link>
-            <span>•</span>
-            <Link href={`/${locale}/design-system`} className="hover:text-brand-text">
-              {dict.common.nav.designSystem}
-            </Link>
-            <span>•</span>
-            <Link href={`/${locale}/dashboard?tab=tickets`} className="hover:text-brand-text">
+            <span aria-hidden="true">·</span>
+            <Link href={`/${locale}/login`} className="hover:text-brand-text">
               {dict.common.footer.support}
             </Link>
           </div>

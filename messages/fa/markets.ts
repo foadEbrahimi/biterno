@@ -1,6 +1,6 @@
 export const marketsFa = {
   title: 'نرخ لحظه‌ای ارزها',
-  subtitle: 'مقایسه نرخ خرید، فروش، دامنه روزانه و روند ۲۴ ساعته ارزهای مرجع و دیجیتال (داده‌های نمونه جهت نمایش).',
+  subtitle: 'مقایسه نرخ خرید، فروش، دامنه روزانه و روند ۲۴ ساعته ارزهای مرجع و دیجیتال.',
   topMoverLabel: 'بیشترین رشد ۲۴ ساعته',
   timestampLabel: '۱۴۰۵/۰۹/۲۵ — ۱۴:۳۲',
   tabs: {
@@ -27,13 +27,13 @@ export const marketsFa = {
   resetFilters: 'نمایش همه ارزها',
   detail: {
     backToRates: 'بازگشت به بازار ارزها',
-    currentBuy: 'نرخ خرید نمایشی',
-    currentSell: 'نرخ فروش نمایشی',
+    currentBuy: 'نرخ خرید',
+    currentSell: 'نرخ فروش',
     low24h: 'کف ۲۴ ساعته',
     high24h: 'سقف ۲۴ ساعته',
     minAmount: 'حداقل تبدیل',
     tomanUnit: 'تومان',
-    chartTitle: 'روند قیمتی نمایشی',
+    chartTitle: 'روند قیمتی',
     timeframes: {
       '24H': '۲۴ ساعت',
       '7D': '۷ روز',
@@ -44,6 +44,6 @@ export const marketsFa = {
     quickConvertDesc: 'مستقیماً وارد ماشین‌حساب تبدیل فوری شوید.',
     quickConvertBtn: 'تبدیل فوری این ارز',
     relatedTitle: 'سایر دارایی‌های مرتبط',
-    demoWarning: 'تمامی نرخ‌ها و نمودارها داده‌های نمونه جهت پیش‌نمایش هستند.',
+    demoWarning: '',
   },
 } as const;

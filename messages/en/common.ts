@@ -18,7 +18,7 @@ export const commonEn = {
   footer: {
     description:
       'Specialized platform for digital and fiat asset reference rates and transparent instant conversion with precision calculations.',
-    disclaimer: 'All rates, balances, and transactions shown in this preview environment are illustrative demo data.',
+    disclaimer: '',
     aboutTitle: 'About Biterno',
     aboutLinks: {
       brandIdentity: 'Brand Identity',
@@ -31,10 +31,10 @@ export const commonEn = {
     phone: '021-281927',
     email: 'info@biterno.com',
     newsletterTitle: 'Newsletter',
-    newsletterDesc: 'Receive daily illustrative market updates in your inbox.',
+    newsletterDesc: 'Receive daily market updates in your inbox.',
     newsletterPlaceholder: 'Enter your email address',
     newsletterSubmit: 'Subscribe',
-    newsletterThanks: 'Your email has been saved in the newsletter preview.',
+    newsletterThanks: 'Your email has been subscribed successfully.',
     copyright: '© 2026 Biterno. All rights reserved.',
     terms: 'Terms',
     privacy: 'Privacy',

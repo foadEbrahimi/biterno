@@ -2,12 +2,19 @@
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, ArrowUpDown } from 'lucide-react';
 import { AssetIcon } from '@/components/ui/asset-icon';
+import { IPhoneMockup } from '@/components/ui/iphone-mockup';
 import { calculateExchangeQuote, formatDecimalDisplay } from '@/lib/finance/decimal';
 import type { Dictionary } from '@/messages';
 import type { Currency, CurrencyCode, Locale } from '@/types/domain';
+
+const BiternoHeroScene = dynamic(
+  () => import('@/components/three/biterno-hero-scene').then((m) => m.BiternoHeroScene),
+  { ssr: false }
+);
 
 interface HomeViewProps {
   locale: Locale;
@@ -54,25 +61,20 @@ export function HomeView({ locale, dict, currencies }: HomeViewProps) {
 
   return (
     <div className="flex flex-col">
-      {/* 1. Asymmetric Dark Hero with Concept 01 Geometric Backdrop */}
+      {/* 1. Asymmetric Dark Hero with Interactive Three.js 3D Backdrop */}
       <section className="relative overflow-hidden border-b border-brand-border bg-brand-bg py-12 sm:py-16">
-        <svg
-          className="pointer-events-none absolute left-0 top-0 h-full w-[520px] opacity-20"
-          viewBox="0 0 520 620"
-          fill="none"
+        <BiternoHeroScene alignSide={locale === 'fa' ? 'left' : 'right'} />
+        {/* Measured scrim ensuring crisp WCAG contrast over 3D scene */}
+        <div
           aria-hidden="true"
-        >
-          <path
-            d="M80 120C80 75.8172 115.817 40 160 40H420L340 145H170C147.909 145 130 162.909 130 185V260H360L280 365H80V120Z"
-            stroke="#B8E45A"
-            strokeWidth="1.5"
-          />
-          <path
-            d="M460 480C460 524.183 424.183 560 380 560H120L200 455H370C392.091 455 410 437.091 410 415V340H180L260 235H460V480Z"
-            stroke="#343D3E"
-            strokeWidth="1.5"
-          />
-        </svg>
+          className="pointer-events-none absolute inset-0 z-[1]"
+          style={{
+            background:
+              locale === 'fa'
+                ? 'linear-gradient(270deg, rgba(17,20,22,0.88) 0%, rgba(17,20,22,0.52) 48%, rgba(17,20,22,0.38) 100%)'
+                : 'linear-gradient(90deg, rgba(17,20,22,0.88) 0%, rgba(17,20,22,0.52) 48%, rgba(17,20,22,0.38) 100%)',
+          }}
+        />
 
         <div className="relative z-10 mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12">
           {/* Editorial Hero Copy (7 cols) */}
@@ -159,9 +161,6 @@ export function HomeView({ locale, dict, currencies }: HomeViewProps) {
                     {dict.home.previewCard.subtitle}
                   </span>
                 </div>
-                <span className="rounded bg-brand-elevated px-2.5 py-1 font-mono text-xs font-semibold text-brand-lime">
-                  {dict.home.previewCard.badge}
-                </span>
               </div>
 
               <div className="flex items-center justify-between gap-3 rounded-xl border border-brand-border bg-brand-elevated p-4">
@@ -356,96 +355,7 @@ export function HomeView({ locale, dict, currencies }: HomeViewProps) {
         </div>
       </section>
 
-      {/* 3. Dark Layered Architecture Section (#1B2123): Instant Exchange + Bots & Pools */}
-      <section className="border-b border-brand-border bg-brand-surface py-14 sm:py-16">
-        <div className="mx-auto flex max-w-[1280px] flex-col gap-8 px-4 sm:px-6">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="flex flex-col gap-1.5">
-              <span className="font-mono text-xs font-semibold uppercase text-brand-lime" dir="ltr">
-                {dict.home.ecosystemSection.eyebrow}
-              </span>
-              <h2 className="text-2xl font-bold text-brand-text sm:text-3xl">
-                {dict.home.ecosystemSection.title}
-              </h2>
-            </div>
-            <span className="text-xs sm:text-sm text-brand-text-muted">
-              {dict.home.ecosystemSection.subtitle}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <article className="flex flex-col justify-between gap-6 rounded-2xl border border-brand-border bg-brand-bg p-6 sm:p-8 lg:col-span-6">
-              <div className="flex flex-col gap-3">
-                <span className="font-mono text-xs font-semibold text-brand-lime" dir="ltr">
-                  INSTANT EXCHANGE
-                </span>
-                <h3 className="text-xl font-bold text-brand-text sm:text-2xl">
-                  {dict.home.ecosystemSection.instantTitle}
-                </h3>
-                <p className="text-sm leading-6 text-brand-text-muted">
-                  {dict.home.ecosystemSection.instantDesc}
-                </p>
-              </div>
-              <div className="grid grid-cols-3 gap-3 border-t border-brand-border pt-4">
-                {dict.home.ecosystemSection.steps.map((step) => (
-                  <div key={step.num} className="rounded-lg bg-brand-surface p-3">
-                    <span className="font-mono text-xs font-semibold text-brand-lime">
-                      {step.num}
-                    </span>
-                    <div className="mt-1 text-xs font-semibold text-brand-text">
-                      {step.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </article>
-
-            <div className="flex flex-col gap-4 lg:col-span-6">
-              <article className="flex flex-1 flex-col justify-between gap-4 rounded-2xl border border-brand-border bg-brand-elevated p-6 sm:flex-row sm:items-center">
-                <div className="flex flex-col gap-1.5">
-                  <span className="font-mono text-xs font-semibold text-brand-lime" dir="ltr">
-                    {dict.home.ecosystemSection.botsTag}
-                  </span>
-                  <h3 className="text-base font-semibold text-brand-text">
-                    {dict.home.ecosystemSection.botsTitle}
-                  </h3>
-                  <p className="text-xs leading-5 text-brand-text-muted">
-                    {dict.home.ecosystemSection.botsDesc}
-                  </p>
-                </div>
-                <Link
-                  href={`/${locale}/dashboard?tab=bots`}
-                  className="shrink-0 self-start rounded-md border border-brand-border bg-brand-bg px-4 py-2 text-xs font-semibold text-brand-text hover:border-brand-lime sm:self-center"
-                >
-                  {dict.home.ecosystemSection.previewBtn}
-                </Link>
-              </article>
-
-              <article className="flex flex-1 flex-col justify-between gap-4 rounded-2xl border border-brand-border bg-brand-elevated p-6 sm:flex-row sm:items-center">
-                <div className="flex flex-col gap-1.5">
-                  <span className="font-mono text-xs font-semibold text-brand-lime" dir="ltr">
-                    {dict.home.ecosystemSection.poolsTag}
-                  </span>
-                  <h3 className="text-base font-semibold text-brand-text">
-                    {dict.home.ecosystemSection.poolsTitle}
-                  </h3>
-                  <p className="text-xs leading-5 text-brand-text-muted">
-                    {dict.home.ecosystemSection.poolsDesc}
-                  </p>
-                </div>
-                <Link
-                  href={`/${locale}/dashboard?tab=pools`}
-                  className="shrink-0 self-start rounded-md border border-brand-border bg-brand-bg px-4 py-2 text-xs font-semibold text-brand-text hover:border-brand-lime sm:self-center"
-                >
-                  {dict.home.ecosystemSection.previewBtn}
-                </Link>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. App Download Promotion */}
+      {/* 3. App Download Promotion */}
       <section className="bg-brand-bg py-14 sm:py-16">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
           <div className="grid grid-cols-1 items-center gap-8 rounded-2xl border border-brand-border bg-brand-surface p-6 sm:p-10 lg:grid-cols-12">
@@ -467,7 +377,7 @@ export function HomeView({ locale, dict, currencies }: HomeViewProps) {
                   {dict.home.appPromo.downloadBtn}
                 </Link>
                 <Link
-                  href={`/${locale}/dashboard`}
+                  href={`/${locale}/login`}
                   className="rounded-md border border-brand-border bg-brand-bg px-6 py-3 text-sm font-semibold text-brand-text hover:border-brand-lime"
                 >
                   {dict.home.appPromo.dashboardBtn}
@@ -475,29 +385,18 @@ export function HomeView({ locale, dict, currencies }: HomeViewProps) {
               </div>
             </div>
 
-            <div className="flex justify-center lg:col-span-5">
-              <div className="flex w-[250px] flex-col gap-3 rounded-3xl border-2 border-brand-border bg-brand-bg p-4 shadow-xl">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-semibold text-brand-text">
-                    {dict.common.brandName}
-                  </span>
-                  <span className="font-mono text-xs font-semibold text-brand-lime">DEMO</span>
-                </div>
-                <div className="flex flex-col gap-1 rounded-xl border border-brand-border bg-brand-surface p-3.5">
-                  <span className="text-xs text-brand-text-muted">
-                    {dict.home.appPromo.phoneAssetLabel}
-                  </span>
-                  <span className="font-mono text-base font-bold text-brand-text tabular-nums" dir="ltr">
-                    {dict.home.appPromo.phoneAssetValue}
-                  </span>
-                </div>
-                <Link
-                  href={`/${locale}/converter`}
-                  className="rounded-lg bg-brand-lime py-2.5 text-center text-xs font-semibold text-brand-on-lime"
-                >
-                  {dict.home.appPromo.phoneCta}
-                </Link>
-              </div>
+            <div className="flex justify-center py-4 lg:col-span-5">
+              <IPhoneMockup
+                locale={locale}
+                brandLabel={dict.common.brandName}
+                balanceLabel={dict.home.appPromo.phoneAssetLabel}
+                balanceValue={dict.home.appPromo.phoneAssetValue}
+                quickConvertLabel={dict.home.appPromo.phoneCta}
+                quickMarketsLabel={locale === 'fa' ? 'بازارها' : 'Markets'}
+                finish="natural-titanium"
+                showModelBadge
+                compact
+              />
             </div>
           </div>
         </div>

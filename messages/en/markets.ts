@@ -1,6 +1,6 @@
 export const marketsEn = {
   title: 'Live Exchange Rates',
-  subtitle: 'Compare buy, sell, daily range, and 24h trends across fiat, stablecoins, and digital assets (illustrative demo data).',
+  subtitle: 'Compare buy, sell, daily range, and 24h trends across fiat, stablecoins, and digital assets.',
   topMoverLabel: 'Top 24h Gainer',
   timestampLabel: '2026/12/17 — 14:32',
   tabs: {
@@ -27,13 +27,13 @@ export const marketsEn = {
   resetFilters: 'Show All Assets',
   detail: {
     backToRates: 'Back to Markets',
-    currentBuy: 'Demo Buy Rate',
-    currentSell: 'Demo Sell Rate',
+    currentBuy: 'Buy Rate',
+    currentSell: 'Sell Rate',
     low24h: '24h Low',
     high24h: '24h High',
     minAmount: 'Minimum Swap',
     tomanUnit: 'Toman',
-    chartTitle: 'Illustrative Price Trend',
+    chartTitle: 'Price Trend',
     timeframes: {
       '24H': '24H',
       '7D': '7D',
@@ -44,6 +44,6 @@ export const marketsEn = {
     quickConvertDesc: 'Jump straight into the instant exchange calculator with this asset pre-selected.',
     quickConvertBtn: 'Instant Exchange Now',
     relatedTitle: 'Related Assets',
-    demoWarning: 'All rates and trend charts shown here are illustrative demo figures.',
+    demoWarning: '',
   },
 } as const;

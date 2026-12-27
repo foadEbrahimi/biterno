@@ -15,7 +15,7 @@ export function MobileBottomNav({ locale, dict }: { locale: Locale; dict: Dictio
     { href: `/${locale}`, label: dict.common.mobileNav.home, icon: Home, exact: true },
     { href: `/${locale}/rates`, label: dict.common.mobileNav.markets, icon: BarChart3, exact: false },
     { href: `/${locale}/converter`, label: dict.common.mobileNav.converter, icon: ArrowLeftRight, exact: true },
-    { href: `/${locale}/dashboard`, label: dict.common.mobileNav.dashboard, icon: Wallet, exact: false },
+    { href: `/${locale}/login`, label: dict.common.nav.account, icon: Wallet, exact: false },
   ];
 
   return (

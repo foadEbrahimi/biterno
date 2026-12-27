@@ -29,7 +29,6 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
       exact: true,
       accentIcon: true,
     },
-    { href: `/${locale}/brand`, label: dict.common.nav.brand, exact: true },
   ];
 
   const isActive = (href: string, exact: boolean) => {
@@ -40,15 +39,15 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-brand-border bg-brand-bg/95 backdrop-blur-md">
       <div className="mx-auto flex h-[72px] max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href={`/${locale}`} className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-lime rounded-md">
+        <Link
+          href={`/${locale}`}
+          className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-lime rounded-md"
+        >
           <BiternoLogo variant="horizontal" locale={locale} size={34} />
         </Link>
 
         {/* Desktop Nav */}
-        <nav
-          aria-label={dict.common.nav.home}
-          className="hidden lg:flex items-center gap-6"
-        >
+        <nav aria-label={dict.common.nav.home} className="hidden lg:flex items-center gap-6">
           {navItems.map((item) => {
             const active = isActive(item.href, item.exact);
             return (
@@ -57,7 +56,7 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'inline-flex items-center gap-1.5 py-6 text-sm font-semibold border-b-2 transition-colors duration-150 whitespace-nowrap',
+                  'inline-flex items-center gap-1.5 py-6 text-sm font-semibold border-b-2 transition-colors duration-150 whitespace-nowrap shrink-0',
                   active
                     ? 'border-brand-lime text-brand-lime'
                     : item.accentIcon
@@ -80,17 +79,10 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
 
           <Link
             href={`/${locale}/login`}
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-md border border-brand-border bg-brand-surface px-3.5 py-2 text-xs font-semibold text-brand-text hover:border-brand-lime transition-colors duration-150"
+            className="inline-flex items-center gap-1.5 rounded-md bg-brand-lime px-4 py-2 text-xs sm:text-sm font-semibold text-brand-on-lime hover:brightness-105 transition-all duration-150 whitespace-nowrap shrink-0"
           >
-            <User className="h-3.5 w-3.5 text-brand-lime" />
+            <User className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             <span>{dict.common.nav.login}</span>
-          </Link>
-
-          <Link
-            href={`/${locale}/dashboard`}
-            className="inline-flex items-center gap-1.5 rounded-md bg-brand-lime px-4 py-2 text-xs sm:text-sm font-semibold text-brand-on-lime hover:brightness-105 transition-all duration-150"
-          >
-            <span>{dict.common.nav.dashboard}</span>
           </Link>
 
           <button
@@ -127,16 +119,9 @@ export function SiteHeader({ locale, dict }: SiteHeaderProps) {
               );
             })}
             <Link
-              href={`/${locale}/design-system`}
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm font-semibold text-brand-text-muted hover:bg-brand-elevated hover:text-brand-text"
-            >
-              <span>{dict.common.nav.designSystem}</span>
-            </Link>
-            <Link
               href={`/${locale}/login`}
               onClick={() => setMobileMenuOpen(false)}
-              className="mt-2 flex items-center justify-center rounded-lg border border-brand-border bg-brand-bg px-3.5 py-2.5 text-sm font-semibold text-brand-text"
+              className="mt-2 flex items-center justify-center rounded-lg bg-brand-lime px-3.5 py-2.5 text-sm font-semibold text-brand-on-lime"
             >
               {dict.common.nav.login}
             </Link>

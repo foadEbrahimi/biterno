@@ -9,7 +9,6 @@ import { ArrowLeft, ArrowRight, Eye, EyeOff, ShieldCheck } from 'lucide-react';
 import { z } from 'zod';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { DemoNoticeBanner } from '@/components/ui/state-views';
 import { Tabs, type TabOption } from '@/components/ui/tabs';
 import { loginSchema, registerSchema } from '@/lib/validators/schemas';
 import type { Dictionary } from '@/messages';
@@ -27,7 +26,7 @@ export function AuthView({ locale, dict }: { locale: Locale; dict: Dictionary })
 
   const loginForm = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
-    defaultValues: { identifier: 'user@biterno.com', password: '' },
+    defaultValues: { identifier: '', password: '' },
   });
 
   const registerForm = useForm<RegisterFormValues>({
@@ -103,8 +102,6 @@ export function AuthView({ locale, dict }: { locale: Locale; dict: Dictionary })
           fullWidth
           ariaLabel={dict.auth.loginTab}
         />
-
-        <DemoNoticeBanner text={dict.auth.demoCredentialsHint} />
 
         {serverError && (
           <div
