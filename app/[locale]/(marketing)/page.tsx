@@ -33,18 +33,18 @@ export async function generateMetadata({
     metadataBase: new URL(baseUrl),
 
     alternates: {
-      canonical: ${baseUrl}/${safeLocale},
+      canonical: `${baseUrl}/${safeLocale}`,
       languages: {
-        en: ${baseUrl}/en,
-        fa: ${baseUrl}/fa,
-        'x-default': ${baseUrl}/fa,
+        en: `${baseUrl}/en`,
+        fa: `${baseUrl}/fa`,
+        'x-default': `${baseUrl}/fa`,
       },
     },
 
     openGraph: {
       title,
       description,
-      url: ${baseUrl}/${safeLocale},
+      url: `${baseUrl}/${safeLocale}`,
       siteName: 'Biterno',
       locale: isFa ? 'fa_IR' : 'en_US',
       type: 'website',
